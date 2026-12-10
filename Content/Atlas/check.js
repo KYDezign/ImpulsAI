@@ -5,13 +5,20 @@
   await wait(()=>document.title.includes("Карта готова"));
   if(!nativeStore||locked)throw Error("native storage unavailable "+$("status").textContent);
   if(phase==="write"){
-   $("title").value="ImpulsAI QA";$("edit").requestSubmit();
-   await wait(()=>state.objects[0].title==="ImpulsAI QA");
+   const before=state.changes.length;
+   $("add").click();$("title").value="Транспорт QA";$("kind").value="Vehicle";
+   $("lat").value=geo.lat(29);$("lon").value=geo.lon(73);
+   $("relation").value="sample-tank-b";$("relType").value="serves";$("process").value="Проверка UE";
+   $("edit").requestSubmit();
+   await wait(()=>state.changes.length===before+1&&state.objects.at(-1).title==="Транспорт QA");
   }else{
-   if(state.objects[0].title!=="ImpulsAI QA"||!state.changes.length)throw Error("persistence");
+   const saved=state.objects.at(-1);
+   if(saved.title!=="Транспорт QA"||saved.relation!=="sample-tank-b"||
+      !state.processes.some(p=>p.id===saved.processId)||Math.round(geo.x(saved.lon))!==73)throw Error("persistence");
    document.querySelector("[data-view=report]").click();$("download").click();
    await wait(()=>$("exportStatus").textContent.endsWith(".json"));
   }
+  if(phase==="read"){const error=await nativeStore.focus(state.objects.at(-1).id);if(error)throw Error(error)}
   document.title="IMPULS_QA_PASS";
  }catch(error){document.title="IMPULS_QA_FAIL "+error.message}
 })();

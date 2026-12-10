@@ -9,6 +9,19 @@ catalog = json.loads((root / "Data/catalog.json").read_text(encoding="utf-8"))
 editor = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 levels = ue.get_editor_subsystem(ue.LevelEditorSubsystem)
 assert levels.load_level("/Game/Workshop")
+latitude, longitude = catalog["frame"]["origin"]
+phi = math.radians(latitude)
+eccentricity_sq = 6.6943799901413165e-3
+denom = 1 - eccentricity_sq * math.sin(phi) ** 2
+metres_lon = math.radians(6378137) * math.cos(phi) / math.sqrt(denom)
+metres_lat = math.radians(6378137) * (1 - eccentricity_sq) / denom ** 1.5
+
+def east(obj):
+    return ((obj["lon"] - longitude + 180) % 360 - 180) * metres_lon
+
+def north(obj):
+    return (obj["lat"] - latitude) * metres_lat
+
 existing = editor.get_all_level_actors()
 material = ue.load_asset("/Game/M_Asset")
 assert material
@@ -20,7 +33,7 @@ for obj in catalog["objects"]:
     mesh = ue.load_asset("/Engine/BasicShapes/" + shape)
     height = cls["height_m"]
     z = -height * 50 if obj["type"] == "Land" else height * 50
-    position = ue.Vector(obj["lon"] * math.radians(6378137) * 100, -obj["lat"] * math.radians(6335439.3273) * 100, z)
+    position = ue.Vector(east(obj) * 100, -north(obj) * 100, z)
     actor = matches[0] if matches else editor.spawn_actor_from_class(ue.StaticMeshActor, position)
     actor.set_actor_label(obj["title"])
     actor.tags = [ue.Name(obj["id"])]
@@ -35,6 +48,6 @@ for obj in catalog["objects"]:
     assert len(found) == 1
     center, extent = found[0].get_actor_bounds(False)
     assert abs(extent.x / 50 - obj["w"]) < .01 and abs(extent.y / 50 - obj["h"]) < .01
-    assert abs(center.x / 100 - obj["lon"] * math.radians(6378137)) < .01
-    assert abs(-center.y / 100 - obj["lat"] * math.radians(6335439.3273)) < .01
+    assert abs(center.x / 100 - east(obj)) < .01
+    assert abs(-center.y / 100 - north(obj)) < .01
 ue.log("IMPULSAI_METRIC_MAP_OK")

@@ -34,16 +34,19 @@ async function run(operation) {
 try{
  await run(async e=>{
  assert.equal(await e("state.objects.length"),5);
- assert.equal(await e("Math.round((state.objects[1].lon-state.objects[0].lon)*east)"),55);
+ assert.equal(await e("(()=>{const f=siteFrame(55,179.999);return Math.round(f.x(f.lon(350)))===350&&Math.round(f.y(f.lat(-125)))===-125})()"),true);
+ assert.equal(await e("Math.round(geo.x(state.objects[1].lon)-geo.x(state.objects[0].lon))"),55);
  await e("document.getElementById('plus').click()");assert.equal(await e("zoom"),1.5);
  await e("document.getElementById('title').value='Резервуар QA';document.getElementById('edit').requestSubmit()");
  assert.equal(await e("state.changes.length"),1);
- await e("document.getElementById('add').click();document.getElementById('title').value='Транспорт QA';document.getElementById('kind').value='Vehicle';document.getElementById('relation').value='sample-tank-a';document.getElementById('edit').requestSubmit()");
+ await e("document.getElementById('add').click();document.getElementById('title').value='Транспорт QA';document.getElementById('kind').value='Vehicle';document.getElementById('relation').value='sample-tank-a';document.getElementById('relType').value='serves';document.getElementById('process').value='Проверка';document.getElementById('edit').requestSubmit()");
  assert.equal(await e("state.objects.length"),6);
  });
  await run(async e=>{
  assert.equal(await e("state.objects[0].title"),"Резервуар QA");
  assert.equal(await e("state.objects.at(-1).relation"),"sample-tank-a");
+ assert.equal(await e("state.objects.at(-1).relationType"),"serves");
+ assert.equal(await e("state.processes[0].id===state.objects.at(-1).processId"),true);
  await e("document.querySelector('[data-view=report]').click()");assert.equal(await e("document.querySelectorAll('#history article').length"),2);
  assert.match(await e("document.getElementById('oil').textContent"),/72/);
  const comparison=await e(`(async()=>{const fixture={count:2,period:"2026-08-01..2026-08-31",regions:[{name:"Учебный А"},{name:"Учебный Б"}]};const file=new File([JSON.stringify(fixture)],"test-only.json");await $("periodFile").onchange({target:{files:[file],value:""}});return state.comparison.regions})()`);

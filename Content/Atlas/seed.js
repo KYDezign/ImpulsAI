@@ -6,7 +6,9 @@ const seed = {
     "Tank": "Storage",
     "Installation": "Asset",
     "Vehicle": "Asset",
-    "Land": "Asset"
+    "Land": "Asset",
+    "Process": null,
+    "Relation": null
   },
   "appearance": {
     "color_srgb": "A9B6CB",
@@ -140,6 +142,23 @@ const seed = {
       "south",
       "up"
     ]
+  },
+  "relations": {
+    "associated": {
+      "label": "Связан с",
+      "source": "Asset",
+      "target": "Asset"
+    },
+    "locatedOn": {
+      "label": "Расположен на",
+      "source": "Asset",
+      "target": "Land"
+    },
+    "serves": {
+      "label": "Обслуживает",
+      "source": "Vehicle",
+      "target": "Asset"
+    }
   },
   "oil": {
     "source": "site_regions_2026-07.json",
