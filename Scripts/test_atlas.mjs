@@ -1,5 +1,5 @@
 import {spawn} from "node:child_process";
-import {mkdtemp,rm} from "node:fs/promises";
+import {mkdtemp,rm,readFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -48,11 +48,41 @@ try{
  assert.equal(await e("state.objects.at(-1).relationType"),"serves");
  assert.equal(await e("state.processes[0].id===state.objects.at(-1).processId"),true);
  await e("document.querySelector('[data-view=report]').click()");assert.equal(await e("document.querySelectorAll('#history article').length"),2);
- assert.match(await e("document.getElementById('oil').textContent"),/72/);
+ assert.match(await e("document.getElementById('metrics').rows[1].cells[1].textContent"),/72/);
  const comparison=await e(`(async()=>{const fixture={count:2,period:"2026-08-01..2026-08-31",regions:[{name:"Учебный А"},{name:"Учебный Б"}]};const file=new File([JSON.stringify(fixture)],"test-only.json");await $("periodFile").onchange({target:{files:[file],value:""}});return state.comparison.regions})()`);
  assert.equal(comparison,2);
 
  await e("document.querySelector('[data-view=mnemo]').click()");assert.equal(await e("document.getElementById('mnemo').hidden"),false);
  });
+ await run(async e=>{
+  assert.equal(await e("state.comparison.regions"),2);
+  const checks=await e(`(async()=>{
+   const make=(period,regions)=>oilSnapshot(new File([JSON.stringify({period,count:regions.length,regions})],"fixture.json"));
+   const base=await make("2026-01-01..2026-01-02",[{name:"А",amount:0},{name:"Б",amount:12}]);
+   const later=await make("2026-02-01..2026-02-03",[{name:"Б",amount:18},{name:"А",amount:9}]);
+   const changed=await make("2026-02-01..2026-02-03",[{name:"Б",amount:18},{name:"В",amount:9}]);
+   const missing=await make("2026-02-01..2026-02-03",[{name:"Б"},{name:"А",amount:9}]);
+   const failures=[];
+   for(const [period,rows] of [["2026-02-30..2026-03-01",[{name:"А"}]],["2026-01-01..2026-01-02",[{name:"А"},{name:" а "}]],["2026-01-01..2026-01-02",[{name:"А",amount:-5}]]]){
+    try{await make(period,rows)}catch{failures.push(true)}
+   }
+   return [comparisonOf(base,later),!!comparisonOf(base,changed).reason,missing.tonnes,failures.length,comparisonOf({...base,tonnes:0},later).pctDaily];
+  })()`);
+  assert.deepEqual(checks,[{regions:0,daily:3,tonnes:null,pctDaily:50},true,null,3,null]);
+ });
+ if(process.argv[2]){
+  const snapshot=await readFile(process.argv[2],"utf8");
+  await run(async e=>{
+   const actual=await e(`oilSnapshot(new File([${JSON.stringify(snapshot)}],"local.json"))`);
+   assert.equal(actual.regions,actual.measured);
+   console.log("Local snapshot:",actual.period,actual.regions,actual.tonnes,actual.days);
+   if(process.argv[3]){
+    const seedText=await readFile(process.argv[3],"utf8");
+    const baseline=JSON.parse(seedText.slice(seedText.indexOf("{"),seedText.lastIndexOf("}")+1)).oil;
+    for(const field of ["regions","days","tonnes","coverage","period"])assert.equal(actual[field],baseline[field]);
+   }
+  });
+ }
+ console.log("PASS: OIL coverage, daily delta, duplicates, missing and zero values, persistence");
  console.log("PASS: map scale, edit, create, relation, two browser processes, report, placeholder");
 }finally{await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200})}

@@ -141,16 +141,15 @@ async function applyScene(model){
  const err=await nativeStore.apply(JSON.stringify(rows));if(err)throw Error(err);
 }
 $("inspect3d").onclick=async()=>{const error=await nativeStore.focus(selected);if(error)$("status").textContent=error};
-async function persist(next){validate(next);const payload=JSON.stringify(next);if(nativeStore){const error=await nativeStore.savecatalog(previous,payload);if(error)throw Error(error);previous=payload}else{localStorage.setItem(key,payload)}state=next;if(nativeStore)await applyScene(state);}
+async function persist(next){validate(next);const payload=JSON.stringify(next);if(nativeStore){const error=await nativeStore.savecatalog(previous,payload);if(error)throw Error(error);previous=payload}else{localStorage.setItem(key,payload)}const changed=state.objects!==next.objects;state=next;if(nativeStore&&changed)await applyScene(state);}
 function report(){
- const c=state.comparison;$("compare").textContent=c?c.period+" · "+c.regions+" регионов · изменение к исходному периоду: "+(c.regions-seed.oil.regions)+" · "+c.source:"Второй снимок не загружен.";
- $("oil").textContent=seed.oil.period+" · "+seed.oil.regions+" региона · "+seed.oil.source;
+ renderPeriods();
  const rows=state.changes.slice().reverse().map(c=>{const a=document.createElement("article");
  const delta=["title","type","lat","lon","relation","relationType","process"].filter(k=>c.before?.[k]!==c.after[k]).map(k=>({title:"Название",type:"Тип",lat:"Широта",lon:"Долгота",relation:"Объект связи",relationType:"Тип связи",process:"Процесс"})[k]+": "+(c.before?.[k]??"—")+" → "+(c.after[k]??"—"));
  a.textContent=new Date(c.at).toLocaleString("ru")+" · "+c.after.title+" · "+delta.join(" / ");return a});
  $("history").replaceChildren(...rows);if(!rows.length)$("history").textContent="Сохранённых изменений пока нет.";
 }
-$("download").onclick=async()=>{if(nativeStore){try{$("exportStatus").textContent=await nativeStore.savereport(JSON.stringify({oil:seed.oil,...state},null,2))}catch(e){$("exportStatus").textContent=e.message}return}const url=URL.createObjectURL(new Blob([JSON.stringify({oil:seed.oil,...state},null,2)],{type:"application/json"}));
+$("download").onclick=async()=>{if(nativeStore){try{$("exportStatus").textContent=await nativeStore.savereport(JSON.stringify(reportData(),null,2))}catch(e){$("exportStatus").textContent=e.message}return}const url=URL.createObjectURL(new Blob([JSON.stringify(reportData(),null,2)],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download="ImpulsAI-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 for(const button of document.querySelectorAll("nav button"))button.onclick=()=>{
  for(const id of ["map","report","mnemo"])$(id).hidden=id!==button.dataset.view;
