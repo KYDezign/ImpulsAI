@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "StreamHUD.h"
+#include "DispatchDomain.h"
 #include "DispatchPanel.generated.h"
 
 class UDispatchSession;
@@ -41,6 +42,11 @@ public:
     void Refresh();
 private:
     UPROPERTY() TObjectPtr<UVerticalBox> Body;
+    UPROPERTY() TObjectPtr<class UHorizontalBox> MetricsBar;
+    UPROPERTY() TObjectPtr<UVerticalBox> Inspector;
+    UPROPERTY() TObjectPtr<class UCanvasPanelSlot> NavLayout;
+    UPROPERTY() TObjectPtr<class UBackgroundBlur> MetricsFrame;
+    UPROPERTY() TObjectPtr<class UBackgroundBlur> DetailFrame;
     void AddAction(const FString& Id,const FString& Caption);
 };
 
@@ -60,7 +66,10 @@ public:
     TMap<FString,TArray<TWeakObjectPtr<AActor>>> Members;
     TArray<TWeakObjectPtr<AActor>> Entries;
     FString Caption(AActor* Actor) const;
-    FString Stats;
+    FDispatchDomain Domain;
+    FString ObjectId;
+    int32 Section=INDEX_NONE,Chain=INDEX_NONE,Stage=0;
+    bool Fleet=false,Products=false;
 private:
     UPROPERTY() TObjectPtr<APlayerController> PC;
     UPROPERTY() TObjectPtr<ACameraActor> View;

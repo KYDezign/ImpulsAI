@@ -53,6 +53,7 @@ for label,(x,y,z,yaw,distance) in placements.items():
     mover.set_actor_location_and_rotation(ue.Vector(x,y,z),ue.Rotator(0,0,yaw),False,True)
     mover.set_editor_property('StartDistance',distance)
     mover.tags=list(mover.tags)+[ue.Name('TrafficStart_'+str(round(distance,3)))]
+bridge.TOOLS['ue_update']({'label':'Env_Trees','required_tag':'Impulse.Layer.Trees','mesh_visible':False})
 ue.log('TRAFFIC_LAYOUT '+str(len(placements)))
 assert ue.EditorLoadingAndSavingUtils.save_map(worlds.get_editor_world(),prefix+'L_MNPZ_Production')
 bridge.TOOLS['ue_level']({'action':'load','path':prefix+'L_MNPZ_Production'})

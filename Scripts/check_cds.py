@@ -12,6 +12,9 @@ expected = {"AT":2,"Depots":8,"Groups":216,"MLSP":2,"MNPZ":725,"Map":104,
             "Net":110,"Regions":434,"UMBA":3}
 TOOLS['ue_level']({'action':'load','path':'/Game/ImpulsAI/CDS/Maps/L_CDS_Main'})
 actors = TOOLS['ue_tree']({'geometry':True})['actors']
+inventory = {a['label']:a['tags'] for a in actors if 'Impulse.Unit' in a['tags'] or 'Impulse.Vehicle' in a['tags'] if 'CDSGroup_MNPZ' in a['tags']}
+assert len(inventory)==65
+(project/'Saved/dispatch-tags.json').write_text(json.dumps(inventory,sort_keys=True),encoding='utf8')
 groups = Counter(t[9:] for a in actors for t in a['tags'] if t.startswith("CDSGroup_"))
 assert groups == expected, groups
 assert any(a['label']=='Sun' for a in actors)

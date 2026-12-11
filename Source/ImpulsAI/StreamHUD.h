@@ -3,16 +3,17 @@
 
 // Stream DS / spatial HUD. Values are sRGB, converted once for Slate.
 namespace StreamHUD {
-inline const FLinearColor Accent = FLinearColor::FromSRGBColor(FColor(75,226,209));
-inline const FLinearColor Muted = FLinearColor::FromSRGBColor(FColor(171,184,195));
-inline const FLinearColor Track = FLinearColor::FromSRGBColor(FColor(63,72,81));
+inline const FLinearColor Accent = FLinearColor::FromSRGBColor(FColor(120,196,255));
+inline const FLinearColor Muted = FLinearColor::FromSRGBColor(FColor(169,182,203));
+inline const FLinearColor Track = FLinearColor::FromSRGBColor(FColor(65,72,93));
+inline const FLinearColor Critical = FLinearColor::FromSRGBColor(FColor(249,135,135));
 inline const FLinearColor Missing = FLinearColor::FromSRGBColor(FColor(226,181,108));
-inline const FLinearColor Surface = FLinearColor::FromSRGBColor(FColor(24,27,32,224));
-inline const FLinearColor Ink = FLinearColor::FromSRGBColor(FColor(236,242,245));
-inline const FLinearColor Control = FLinearColor::FromSRGBColor(FColor(41,46,53,220));
-inline const FLinearColor Hover = FLinearColor::FromSRGBColor(FColor(31,63,66));
-inline const FLinearColor Pressed = FLinearColor::FromSRGBColor(FColor(20,77,77));
-inline constexpr float Radius = 4.f;
-inline constexpr float ControlRadius = 2.5f;
+inline const FLinearColor Surface = FLinearColor::FromSRGBColor(FColor(26,35,46,226));
+inline const FLinearColor Ink = FLinearColor::FromSRGBColor(FColor(215,226,242));
+inline const FLinearColor Control = FLinearColor::FromSRGBColor(FColor(39,42,56,220));
+inline const FLinearColor Hover = FLinearColor::FromSRGBColor(FColor(47,66,88));
+inline const FLinearColor Pressed = FLinearColor::FromSRGBColor(FColor(23,105,182));
+inline constexpr float Radius = 7.f;
+inline constexpr float ControlRadius = 4.5f;
 inline constexpr float Blur = 4.f;
 }

@@ -1,4 +1,5 @@
 #include "DispatchPanel.h"
+#include "DispatchSurface.h"
 #include "MapMode.h"
 #include "PlantTraffic.h"
 #include "Blueprint/WidgetTree.h"
@@ -17,6 +18,7 @@
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
+#include "Components/VerticalBoxSlot.h"
 #include "Components/WidgetComponent.h"
 #include "Components/WidgetInteractionComponent.h"
 #include "EngineUtils.h"
@@ -96,6 +98,28 @@ void UDispatchPanel::NativeOnInitialized(){
     auto* Layout=Root->AddChildToCanvas(Glass);
     Layout->SetAnchors(FAnchors(0,0,0,1));
     Layout->SetOffsets(FMargin(16,16,305,16));
+    NavLayout=Layout;
+    auto MakeGlass=[this,Root](FAnchors Anchors,FMargin Offsets, UWidget* Child){
+        auto* SurfaceBox=WidgetTree->ConstructWidget<UBorder>();
+        SurfaceBox->SetBrush(FSlateRoundedBoxBrush(Surface,StreamHUD::Radius,StreamHUD::Track,1.f));
+        SurfaceBox->SetPadding(FMargin(14,10));
+        SurfaceBox->SetContent(Child);
+        auto* Blur=WidgetTree->ConstructWidget<UBackgroundBlur>();
+        Blur->SetBlurStrength(StreamHUD::Blur);
+        Blur->SetCornerRadius(FVector4(StreamHUD::Radius,StreamHUD::Radius,StreamHUD::Radius,StreamHUD::Radius));
+        Blur->SetPadding(FMargin(0));
+        Blur->SetContent(SurfaceBox);
+        auto* Anchor=Root->AddChildToCanvas(Blur);
+        Anchor->SetAnchors(Anchors);
+        Anchor->SetOffsets(Offsets);
+        return Blur;
+    };
+    MetricsBar=WidgetTree->ConstructWidget<UHorizontalBox>();
+    MetricsFrame=MakeGlass(FAnchors(0,0,1,0),FMargin(16,16,16,88),MetricsBar);
+    Inspector=WidgetTree->ConstructWidget<UVerticalBox>();
+    auto* RightScroll=WidgetTree->ConstructWidget<UScrollBox>();
+    RightScroll->AddChild(Inspector);
+    DetailFrame=MakeGlass(FAnchors(1,0,1,1),FMargin(-310,118,294,16),RightScroll);
     auto* Scroll=WidgetTree->ConstructWidget<UScrollBox>();
     Card->SetContent(Scroll);
     Body=WidgetTree->ConstructWidget<UVerticalBox>();
@@ -112,6 +136,68 @@ void UDispatchPanel::AddAction(const FString& Id,const FString& Caption){
 
 void UDispatchPanel::Refresh(){
     Body->ClearChildren();
+    MetricsBar->ClearChildren();
+    Inspector->ClearChildren();
+    auto& Model=Session->Domain;
+    const auto* Record=Model.Records.Find(Session->ObjectId);
+    const FString Scope=Session->Selection.IsEmpty()?(Session->Group==TEXT("Map")?FString(TEXT("CDS")):Session->Group):Session->ObjectId;
+    const auto* Rows=Model.Metrics.Find(Scope);
+    auto Note=[this](UVerticalBox* Box,const FString& Title,const FLinearColor& Color,int Size){
+        auto* L=Label(Title,Size);
+        L->SetColorAndOpacity(FSlateColor(Color));
+        Box->AddChildToVerticalBox(L)->SetPadding(FMargin(0,3));
+    };
+    const bool Compact=Session->Spatial;
+    MetricsFrame->SetVisibility(Compact?ESlateVisibility::Collapsed:ESlateVisibility::SelfHitTestInvisible);
+    DetailFrame->SetVisibility(Compact?ESlateVisibility::Collapsed:ESlateVisibility::Visible);
+    NavLayout->SetOffsets(FMargin(16,Compact?16:118,282,16));
+    UVerticalBox* Details=Compact?Body.Get():Inspector.Get();
+    FString Context=Session->Selection.IsEmpty()?LayerName(Session->Group):Session->Selection;
+    auto Tile=[this](const FString& Title,const FString& Value,const FString& Foot,const FLinearColor& Color){
+        auto* Box=WidgetTree->ConstructWidget<UVerticalBox>();
+        for(const auto& Pair:TArray<TPair<FString,int32>>{{Title,11},{Value,15},{Foot,11}}){
+            auto* T=Label(Pair.Key,Pair.Value);
+            T->SetAutoWrapText(false);
+            T->SetTextOverflowPolicy(ETextOverflowPolicy::Ellipsis);
+            T->SetColorAndOpacity(FSlateColor(Pair.Value==15?Color:StreamHUD::Muted));
+            Box->AddChild(T);
+        }
+        auto* Cell=MetricsBar->AddChildToHorizontalBox(Box);
+        Cell->SetPadding(FMargin(10,1));
+        Cell->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+    };
+    Tile(TEXT("ИМПУЛЬС   /   ЦДС"),Context,Model.Period.IsEmpty()?TEXT("Данные недоступны"):TEXT("Демо  ·  ")+Model.Period,StreamHUD::Accent);
+    if(Rows)for(const auto& M:*Rows){
+        const auto Color=M.Severity>=3?StreamHUD::Critical:M.Severity==2?StreamHUD::Missing:StreamHUD::Ink;
+        Tile(M.Title,M.Fact+TEXT(" ")+M.Unit,M.Delta,Color);
+    }
+    if(!Rows)Tile(TEXT("Показатели объекта"),TEXT("Нет данных"),TEXT("Значения не подменены нулями"),StreamHUD::Muted);
+    Note(Details,Context,StreamHUD::Accent,14);
+    Note(Details,Model.Period.IsEmpty()?TEXT("Справочник недоступен"):TEXT("Демонстрация  ·  ")+Model.Period,StreamHUD::Muted,10);
+    if(Record)Note(Details,Record->Summary,Record->Role.IsEmpty()?StreamHUD::Missing:StreamHUD::Ink,11);
+    if(Model.Chains.IsValidIndex(Session->Chain)){
+        const auto& C=Model.Chains[Session->Chain];
+        const auto& Step=C.Steps[Session->Stage];
+        Note(Details,FString::Printf(TEXT("%s  ·  %d / %d"),*C.Title,Session->Stage+1,C.Steps.Num()),StreamHUD::Accent,12);
+        Note(Details,Step.Title,Ink,12);
+        Note(Details,Step.Text,StreamHUD::Muted,11);
+    }
+    if(Rows){
+        Note(Details,TEXT("ПЛАН И ФАКТ"),StreamHUD::Muted,10);
+        for(const auto& M:*Rows){
+            Note(Details,M.Title,Ink,11);
+            Note(Details,M.Plan+TEXT("  →  ")+M.Fact+TEXT(" ")+M.Unit+TEXT("   ")+M.Delta,
+                M.Severity>=3?StreamHUD::Critical:M.Severity==2?StreamHUD::Missing:StreamHUD::Accent,11);
+        }
+    }
+    if(Record)for(int32 I=0;I<Record->Sections.Num();++I){
+        const auto& S=Record->Sections[I];
+        auto* A=CreateWidget<UDispatchAction>(GetOwningPlayer(),ActionClass);
+        A->Configure(Session,FString::Printf(TEXT("section/%d"),I),(Session->Section==I?TEXT("−  "):TEXT("+  "))+S.Key);
+        Details->AddChild(A);
+        if(Session->Section==I)Note(Details,S.Value,Ink,11);
+    }
+
     auto* Heading=Label(Session->Group==TEXT("Map")?FString(TEXT("Обзор ЦДС")):TEXT("ЦДС   /   ")+LayerName(Session->Group),15);
     Heading->SetColorAndOpacity(FSlateColor(StreamHUD::Accent));
     Body->AddChild(Heading);
@@ -140,6 +226,23 @@ void UDispatchPanel::Refresh(){
     Body->AddChild(Strip);
     AddAction(TEXT("Earth"),TEXT("← Земля"));
     AddAction(TEXT("Spatial"),Session->Spatial?TEXT("Панель на экране"):TEXT("Панель в пространстве"));
+    if(Session->Products){
+        if(Session->Domain.Chains.IsValidIndex(Session->Chain)){
+            const auto& C=Session->Domain.Chains[Session->Chain];
+            if(Session->Stage>0)AddAction(TEXT("Rewind"),TEXT("← Предыдущий этап"));
+            if(Session->Stage+1<C.Steps.Num())AddAction(TEXT("Forward"),TEXT("Следующий этап →"));
+            AddAction(TEXT("Products"),TEXT("Выбрать продукт"));
+        }else{
+            for(int32 I=0;I<Model.Chains.Num();++I)
+                AddAction(FString::Printf(TEXT("chain/%d"),I),Model.Chains[I].Title);
+        }
+        AddAction(TEXT("CloseProducts"),TEXT("Завершить просмотр"));
+        return;
+    }
+    if((Session->Group==TEXT("Map")||Session->Group==TEXT("MNPZ"))&&!Model.Chains.IsEmpty())
+        AddAction(TEXT("Products"),TEXT("Путь продукта"));
+    if(Session->Group==TEXT("MNPZ")&&Session->Selection.IsEmpty())
+        AddAction(Session->Fleet?TEXT("Units"):TEXT("Fleet"),Session->Fleet?TEXT("К установкам"):TEXT("Транспорт"));
     if(Session->Group!=TEXT("MNPZ"))AddAction(TEXT("Routes"),Session->Routes?TEXT("Скрыть сеть"):TEXT("Показать сеть"));
     if(Session->Group==TEXT("Map")){
         AddAction(TEXT("MNPZ"),TEXT("МНПЗ   /   Открыть"));
@@ -151,7 +254,7 @@ void UDispatchPanel::Refresh(){
         AddAction(TEXT("Back"),Session->Selection.IsEmpty()?TEXT("← Обзор ЦДС"):TEXT("← К списку"));
         if(!Session->Selection.IsEmpty()){
             Body->AddChild(Label(Session->Selection,14));
-            Body->AddChild(Label(Session->Stats,12));
+
             Body->AddChild(Label(TEXT("Мнемосхема · в разработке"),11));
         }else{
             Body->AddChild(Label(FString::Printf(TEXT("В списке: %d"),Session->Entries.Num()),11));
@@ -165,6 +268,10 @@ void UDispatchPanel::Refresh(){
 }
 
 void UDispatchSession::Start(APlayerController* Player,ACameraActor* Camera){
+    if(!Domain.Load()){
+        Domain=FDispatchDomain{};
+        UE_LOG(LogTemp,Warning,TEXT("Dispatch snapshot unavailable"));
+    }
     PC=Player;
     View=Camera;
     for(TActorIterator<AActor> It(PC->GetWorld());It;++It){
@@ -173,6 +280,7 @@ void UDispatchSession::Start(APlayerController* Player,ACameraActor* Camera){
             if(Key.RemoveFromStart(TEXT("CDSGroup_")))Members.FindOrAdd(Key).Add(*It);
         }
     }
+    ApplyDispatchSurface(Members.FindRef(TEXT("MNPZ")));
     Traffic=MakeShared<FPlantTraffic>();
     Traffic->Init(Members.FindRef(TEXT("MNPZ")));
     PC->GetWorldTimerManager().SetTimer(TrafficTimer,FTimerDelegate::CreateSP(Traffic.ToSharedRef(),&FPlantTraffic::Step),.05f,true);
@@ -229,6 +337,7 @@ void UDispatchSession::Frame(const FBox& Bounds){
 
 FString UDispatchSession::Caption(AActor* Actor)const{
     if(!Actor)return TEXT("Недоступно");
+    if(const auto* Record=Domain.Records.Find(FDispatchDomain::Key(Actor)))return Record->Title;
     for(const auto& Tag:Actor->Tags){
         FString Name=Tag.ToString();
         if(Name.RemoveFromStart(TEXT("Impulse.Id.")))return Name==TEXT("AVT-6")?FString(TEXT("ЭЛОУ-АВТ-6")):Name;
@@ -240,7 +349,8 @@ FString UDispatchSession::Caption(AActor* Actor)const{
 void UDispatchSession::SelectGroup(const FString& Key){
     if(!Members.Contains(Key))return;
     Group=Key;
-    Selection.Reset();
+    Selection.Reset(); ObjectId.Reset(); Section=INDEX_NONE;
+    if(Key!=TEXT("MNPZ"))Fleet=false;
     Page=0;
     const bool Plant=Key==TEXT("MNPZ");
     for(auto& Pair:Members)if(Pair.Key!=TEXT("MNPZ")){
@@ -253,7 +363,7 @@ void UDispatchSession::SelectGroup(const FString& Key){
     Entries.Reset();
     for(const auto& Ref:Members[Key]){
         if(auto* Actor=Ref.Get()){
-            if(Plant && !Actor->ActorHasTag(TEXT("Impulse.Unit")))continue;
+            if(Plant && !Actor->ActorHasTag(Fleet?TEXT("Impulse.Vehicle"):TEXT("Impulse.Unit")))continue;
             const FBox Box=Actor->GetComponentsBoundingBox(true);
             if(Box.IsValid)Bounds+=Box;
             else Bounds+=Actor->GetActorLocation();
@@ -278,6 +388,35 @@ void UDispatchSession::SelectGroup(const FString& Key){
 }
 
 void UDispatchSession::Execute(const FString& Id){
+    if(Id.StartsWith(TEXT("section/"))){
+        const int32 Index=FCString::Atoi(*Id.Mid(8));
+        Section=Index==Section?INDEX_NONE:Index;
+        Panel->Refresh();return;
+    }
+    if(Id==TEXT("Products")){Products=true;Chain=INDEX_NONE;Stage=0;Panel->Refresh();return;}
+    if(Id==TEXT("CloseProducts")){Products=false;Chain=INDEX_NONE;Stage=0;SelectGroup(TEXT("MNPZ"));Panel->Refresh();return;}
+    if(Id.StartsWith(TEXT("chain/"))||Id==TEXT("Forward")||Id==TEXT("Rewind")){
+        if(Id.StartsWith(TEXT("chain/"))){
+            const int32 Index=FCString::Atoi(*Id.Mid(6));
+            if(!Domain.Chains.IsValidIndex(Index))return;
+            Chain=Index;Stage=0;Products=true;
+        }
+        if(!Domain.Chains.IsValidIndex(Chain))return;
+        const auto& Steps=Domain.Chains[Chain].Steps;
+        Stage=FMath::Clamp(Stage+(Id==TEXT("Forward")?1:Id==TEXT("Rewind")?-1:0),0,Steps.Num()-1);
+        const auto& S=Steps[Stage];
+        Fleet=false;
+        SelectGroup(S.Target.IsEmpty()?S.Layer:FString(TEXT("MNPZ")));
+        if(!S.Target.IsEmpty()){
+            const int32 I=Entries.IndexOfByPredicate([&](const auto& A){return FDispatchDomain::Key(A.Get())==S.Target;});
+            if(I!=INDEX_NONE){Execute(FString::Printf(TEXT("item/%d"),I));return;}
+        }
+        Panel->Refresh();return;
+    }
+    if(Id==TEXT("Fleet")||Id==TEXT("Units")){
+        Fleet=Id==TEXT("Fleet");SelectGroup(TEXT("MNPZ"));Panel->Refresh();return;
+    }
+    if(Id==TEXT("Back")&&Products){Execute(TEXT("CloseProducts"));return;}
     if(Id==TEXT("Earth")){
         PC->GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this](){
             if(auto* Mode=Cast<AMapMode>(PC->GetWorld()->GetAuthGameMode())) Mode->ReturnToAtlas();
@@ -300,7 +439,8 @@ void UDispatchSession::Execute(const FString& Id){
         if(!Entries.IsValidIndex(Index)||!Entries[Index].IsValid())return;
         auto* Actor=Entries[Index].Get();
         Selection=Caption(Actor);
-        Stats=Actor->ActorHasTag(TEXT("Impulse.Unit.AVT6"))?TEXT("МНПЗ · Первичная переработка нефти\nИсходная компоновка · 3D"):LayerName(Group);
+        ObjectId=FDispatchDomain::Key(Actor);
+        Section=INDEX_NONE;
         FBox Box=Actor->GetComponentsBoundingBox(true);
         if(!Box.IsValid||Box.GetExtent().Size()<1)Box=FBox::BuildAABB(Actor->GetActorLocation(),FVector(500));
         Frame(Box);
@@ -350,6 +490,24 @@ void UDispatchSession::Check(){
     OK &= Panel->IsInViewport()&&Entries.Num()==27;
     Execute(TEXT("item/0"));
     OK &= Selection==TEXT("ЭЛОУ-АВТ-6");
+    OK &= ObjectId==TEXT("AVT-6")&&Domain.Records.Num()==65&&Domain.Metrics.FindRef(ObjectId).Num()==5;
+    Execute(TEXT("section/0"));OK &= Section==0;
+    Execute(TEXT("Back"));Execute(TEXT("Fleet"));OK &= Entries.Num()==38;
+    Execute(TEXT("item/0"));OK &= Domain.Records.Contains(ObjectId);
+    Execute(TEXT("Units"));OK &= Entries.Num()==27;
+    OK &= Domain.Chains.Num()==6;
+    int32 Visited=0;
+    for(int32 I=0;I<Domain.Chains.Num();++I){
+        Execute(FString::Printf(TEXT("chain/%d"),I));
+        for(int32 J=0;J<Domain.Chains[I].Steps.Num();++J){
+            if(J)Execute(TEXT("Forward"));
+            const auto& S=Domain.Chains[I].Steps[J];
+            OK &= Chain==I&&Stage==J&&(S.Target.IsEmpty()?Group==S.Layer:ObjectId==S.Target);
+            ++Visited;
+        }
+    }
+    Execute(TEXT("CloseProducts"));Execute(TEXT("item/0"));
+    UE_LOG(LogTemp,Display,TEXT("DOMAIN_CHECK records=%d steps=%d selected=%s"),Domain.Records.Num(),Visited,*ObjectId);
     UE_LOG(LogTemp,Display,TEXT("CDS_CHECK %s layers=%d panel=%s"),OK?TEXT("PASS"):TEXT("FAIL"),Members.Num(),*Panel->GetClass()->GetName());
     FScreenshotRequest::RequestScreenshot(TEXT("CDS.png"),true,false);
     FTimerHandle Timer;

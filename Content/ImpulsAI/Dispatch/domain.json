@@ -1,0 +1,3158 @@
+{
+  "version": 1,
+  "source": "ImpulsDigitalXR / cds_levels, unit_cards, veh_cards, cds_case",
+  "period": "2026-10",
+  "quality": "demo",
+  "functions": {
+    "CDS": {
+      "title": "ЦДС",
+      "parent": ""
+    },
+    "MNPZ": {
+      "title": "МНПЗ",
+      "parent": "CDS"
+    },
+    "FLEET": {
+      "title": "Транспорт",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P0": {
+      "title": "Производство 1",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P1": {
+      "title": "Производство 2",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P2": {
+      "title": "Производство 3 (КУПН «Евро+»)",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P3": {
+      "title": "Производство 4 (КГПН, не введено)",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P4": {
+      "title": "Товарное производство",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P5": {
+      "title": "Общезаводское хозяйство (ОЗХ)",
+      "parent": "MNPZ"
+    },
+    "MNPZ.P6": {
+      "title": "Теплоэнергетический комплекс (ТЭК)",
+      "parent": "MNPZ"
+    }
+  },
+  "locations": {
+    "MNPZ": {
+      "title": "Московский НПЗ"
+    }
+  },
+  "entities": {
+    "TK_001": {
+      "title": "TK_001 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_001",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2408",
+        "Status": "Налив",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_002": {
+      "title": "TK_002 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_002",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2409",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_003": {
+      "title": "TK_003 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_003",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2410",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_004": {
+      "title": "TK_004 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_004",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2411",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_005": {
+      "title": "TK_005 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_005",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2412",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_006": {
+      "title": "TK_006 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_006",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2413",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_007": {
+      "title": "TK_007 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_007",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2414",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_008": {
+      "title": "TK_008 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_008",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2415",
+        "Status": "Налив",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_009": {
+      "title": "TK_009 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_009",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2416",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_010": {
+      "title": "TK_010 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_010",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций)",
+        "Cargo": "АИ-95",
+        "Trip": "Рейс № 2417",
+        "Status": "Налив",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_011": {
+      "title": "TK_011 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_011",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2418",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_012": {
+      "title": "TK_012 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_012",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2419",
+        "Status": "Налив",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_013": {
+      "title": "TK_013 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_013",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2420",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_014": {
+      "title": "TK_014 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_014",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2421",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_015": {
+      "title": "TK_015 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_015",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2422",
+        "Status": "Ожидание",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_016": {
+      "title": "TK_016 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_016",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦ-32 (ДТ)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2423",
+        "Status": "В пути",
+        "Capacity": "32.0 м³"
+      }
+    },
+    "TK_017": {
+      "title": "TK_017 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_017",
+      "details": {
+        "Model": "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2424",
+        "Status": "Налив",
+        "Capacity": "26.0 м³"
+      }
+    },
+    "TK_018": {
+      "title": "TK_018 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_018",
+      "details": {
+        "Model": "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2425",
+        "Status": "В пути",
+        "Capacity": "26.0 м³"
+      }
+    },
+    "TK_019": {
+      "title": "TK_019 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_019",
+      "details": {
+        "Model": "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2426",
+        "Status": "Ожидание",
+        "Capacity": "26.0 м³"
+      }
+    },
+    "TK_020": {
+      "title": "TK_020 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_020",
+      "details": {
+        "Model": "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2427",
+        "Status": "В пути",
+        "Capacity": "26.0 м³"
+      }
+    },
+    "TK_021": {
+      "title": "TK_021 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_021",
+      "details": {
+        "Model": "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2428",
+        "Status": "В пути",
+        "Capacity": "26.0 м³"
+      }
+    },
+    "TK_022": {
+      "title": "TK_022 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_022",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦТ-36 (газовоз СУГ)",
+        "Cargo": "СУГ ПБТ",
+        "Trip": "Рейс № 2429",
+        "Status": "В пути",
+        "Capacity": "36.0 м³"
+      }
+    },
+    "TK_023": {
+      "title": "TK_023 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_023",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦТ-36 (газовоз СУГ)",
+        "Cargo": "СУГ ПБТ",
+        "Trip": "Рейс № 2430",
+        "Status": "В пути",
+        "Capacity": "36.0 м³"
+      }
+    },
+    "TK_024": {
+      "title": "TK_024 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_024",
+      "details": {
+        "Model": "КАМАЗ-65116 + ППЦТ-36 (газовоз СУГ)",
+        "Cargo": "СУГ ПБТ",
+        "Trip": "Рейс № 2431",
+        "Status": "Ожидание",
+        "Capacity": "36.0 м³"
+      }
+    },
+    "TK_025": {
+      "title": "TK_025 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_025",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Нефтяной кокс",
+        "Trip": "Рейс № 2432",
+        "Status": "В пути",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TK_026": {
+      "title": "TK_026 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_026",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Нефтяной кокс",
+        "Trip": "Рейс № 2433",
+        "Status": "Ожидание",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TK_027": {
+      "title": "TK_027 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_027",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Нефтяной кокс",
+        "Trip": "Рейс № 2434",
+        "Status": "Налив",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TK_028": {
+      "title": "TK_028 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_028",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Нефтяной кокс",
+        "Trip": "Рейс № 2435",
+        "Status": "Налив",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TK_029": {
+      "title": "TK_029 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_029",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Сера комовая",
+        "Trip": "Рейс № 2436",
+        "Status": "Ожидание",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TK_030": {
+      "title": "TK_030 · Автотранспорт",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TK_030",
+      "details": {
+        "Model": "КАМАЗ-6520 (самосвал)",
+        "Cargo": "Сера комовая",
+        "Trip": "Рейс № 2437",
+        "Status": "Налив",
+        "Capacity": "20.0 т"
+      }
+    },
+    "TR_01": {
+      "title": "TR_01 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_01",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "ДТ Евро-5",
+        "Trip": "Рейс № 2400",
+        "Status": "Налив",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_02": {
+      "title": "TR_02 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_02",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "АИ-92",
+        "Trip": "Рейс № 2401",
+        "Status": "Подача",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_03": {
+      "title": "TR_03 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_03",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "Мазут М-100",
+        "Trip": "Рейс № 2402",
+        "Status": "Налив",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_04": {
+      "title": "TR_04 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_04",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "СУГ ПБТ",
+        "Trip": "Рейс № 2403",
+        "Status": "Ожидание",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_05": {
+      "title": "TR_05 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_05",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "Нефтяной кокс",
+        "Trip": "Рейс № 2404",
+        "Status": "Погрузка",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_06": {
+      "title": "TR_06 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_06",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "Сера гранулированная",
+        "Trip": "Рейс № 2405",
+        "Status": "В пути",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_07": {
+      "title": "TR_07 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_07",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "ТС-1",
+        "Trip": "Рейс № 2406",
+        "Status": "Ожидание",
+        "Capacity": "882 кВт"
+      }
+    },
+    "TR_08": {
+      "title": "TR_08 · Железная дорога",
+      "type": "Vehicle",
+      "location": "MNPZ",
+      "function": "FLEET",
+      "editorLabel": "TR_08",
+      "details": {
+        "Model": "ТЭМ18ДМ (маневровый тепловоз)",
+        "Cargo": "Битум БНД 70/100",
+        "Trip": "Рейс № 2407",
+        "Status": "В пути",
+        "Capacity": "882 кВт"
+      }
+    },
+    "ASB_KT": {
+      "title": "АСБ и КТ",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P4",
+      "editorLabel": "Unit_ASB_KT",
+      "details": {
+        "inputs": [
+          "Отработанная серная кислота",
+          "Сера (жидкая/гранулированная)",
+          "Нефтяной кокс",
+          "Битум",
+          "Бензины",
+          "ДТ",
+          "Авиакеросин",
+          "Мазут",
+          "СУГ"
+        ],
+        "outputs": [
+          "Продукт (по данным ЕСУ НСИ)"
+        ],
+        "equipment": []
+      }
+    },
+    "AVT-6": {
+      "title": "ЭЛОУ-АВТ-6",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_AVT6",
+      "details": {
+        "inputs": [
+          "Нефть обессоливаемая",
+          "Топливный газ на печи",
+          "Оборотная вода (подача)"
+        ],
+        "outputs": [
+          "Углеводородный газ (УВГ)",
+          "Лёгкая нафта (н.к.–70 °С)",
+          "Керосиновая фракция (ТС-1)",
+          "Дизельная фракция",
+          "Вакуумный газойль",
+          "Тяжёлая нафта (85–180 °С)",
+          "Гудрон",
+          "Оборотная вода (возврат)",
+          "Промстоки"
+        ],
+        "equipment": [
+          "Колонна К-1",
+          "Колонна К-2",
+          "Колонна К-3,4",
+          "Колонна К-8",
+          "Колонна К-10",
+          "Колонна кК-2",
+          "Колонна тК-1",
+          "Печь П-1/1",
+          "Печь П-1/2",
+          "Печь П-1/3",
+          "Печь П-2/1",
+          "Печь П-2/2",
+          "Печь П-3",
+          "Контроллер ТГ"
+        ]
+      }
+    },
+    "BOV-8A": {
+      "title": "БОВ-8А",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_BOV8A",
+      "details": {
+        "inputs": [
+          "Промстоки"
+        ],
+        "outputs": [
+          "Очищенная вода (возврат в оборот)"
+        ],
+        "equipment": []
+      }
+    },
+    "unit.COKE": {
+      "title": "COKE · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_COKE",
+      "details": {}
+    },
+    "EVRO+": {
+      "title": "ЕВРО+",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P2",
+      "editorLabel": "Unit_EVRO_100",
+      "details": {
+        "inputs": [
+          "Нефть обессоливаемая",
+          "Топливный газ на печи",
+          "Оборотная вода (подача)"
+        ],
+        "outputs": [
+          "Углеводородный газ (УВГ)",
+          "Лёгкая нафта (н.к.–70 °С)",
+          "Керосиновая фракция (ТС-1)",
+          "Дизельная фракция",
+          "Вакуумный газойль",
+          "Риформат CCR",
+          "ВСГ риформинга",
+          "Гудрон",
+          "Факельные сбросы",
+          "Оборотная вода (возврат)"
+        ],
+        "equipment": []
+      }
+    },
+    "unit.EVRO_300": {
+      "title": "EVRO-300 · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_EVRO_300",
+      "details": {}
+    },
+    "unit.EVRO_400": {
+      "title": "EVRO-400 · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_EVRO_400",
+      "details": {}
+    },
+    "unit.FLAREGAS": {
+      "title": "FLAREGAS · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_FLAREGAS",
+      "details": {}
+    },
+    "unit.G43_100": {
+      "title": "G43-100 · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_G43_100",
+      "details": {}
+    },
+    "G-43-107": {
+      "title": "Г-43-107",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_G43_200",
+      "details": {
+        "inputs": [
+          "Вакуумный газойль",
+          "Водород (ГО сырья КК)",
+          "Топливный газ на печи",
+          "Оборотная вода (подача)"
+        ],
+        "outputs": [
+          "Бензин каталитического крекинга",
+          "Бутан-бутиленовая фракция",
+          "Пропан-пропиленовая фракция",
+          "Лёгкий газойль КК (ЛГКК)",
+          "Тяжёлый газойль КК",
+          "Сухой газ КК",
+          "Факельные сбросы",
+          "Оборотная вода (возврат)",
+          "Промстоки"
+        ],
+        "equipment": [
+          "Секция 100: К-108, П-101/Р-101, П-102",
+          "Секция 200: К-201",
+          "Секция 300: К-303А, К-304, К-306"
+        ]
+      }
+    },
+    "GFU-2": {
+      "title": "ГФУ-2",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_GFU2",
+      "details": {
+        "inputs": [
+          "Углеводородный газ (УВГ)",
+          "Газ стабилизации",
+          "Сухой газ КК",
+          "Насыщенный амин / H2S",
+          "МДЭА (амин, подпитка)",
+          "Газ коксования",
+          "Газ гидрокрекинга",
+          "Утилизированный газ (в топливную сеть)"
+        ],
+        "outputs": [
+          "Кислый газ (H2S)",
+          "СУГ (пропан, бутан)",
+          "Топливный газ на печи",
+          "Факельные сбросы"
+        ],
+        "equipment": [
+          "Колонна К-6",
+          "Колонна К-8"
+        ]
+      }
+    },
+    "GOBKK": {
+      "title": "ГОБКК",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_GOBKK",
+      "details": {
+        "inputs": [
+          "Бутан-бутиленовая фракция",
+          "Отработанная ББФ",
+          "Серная кислота (свежая)"
+        ],
+        "outputs": [
+          "Алкилат",
+          "Отработанная серная кислота",
+          "Промстоки"
+        ],
+        "equipment": [
+          "Блок селективного гидрирования",
+          "Разделение бензина",
+          "Блок печей",
+          "Блок гидроочистки и стабилизации бензина"
+        ]
+      }
+    },
+    "GOK": {
+      "title": "ГОК",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_GOK",
+      "details": {
+        "inputs": [
+          "Углеводородный газ (УВГ)",
+          "Газ стабилизации",
+          "Сухой газ КК",
+          "Насыщенный амин / H2S",
+          "МДЭА (амин, подпитка)",
+          "Газ коксования",
+          "Газ гидрокрекинга",
+          "Утилизированный газ (в топливную сеть)"
+        ],
+        "outputs": [
+          "Кислый газ (H2S)",
+          "СУГ (пропан, бутан)",
+          "Топливный газ на печи",
+          "Факельные сбросы"
+        ],
+        "equipment": []
+      }
+    },
+    "unit.ISOM": {
+      "title": "ISOM · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_ISOM",
+      "details": {}
+    },
+    "KCA": {
+      "title": "КЦА",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_KCA",
+      "details": {
+        "inputs": [
+          "Природный газ",
+          "Топливный газ на печи"
+        ],
+        "outputs": [
+          "Водород",
+          "Водород (ГО сырья КК)"
+        ],
+        "equipment": []
+      }
+    },
+    "unit.KGPN_HC": {
+      "title": "KGPN-HC · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_KGPN_HC",
+      "details": {}
+    },
+    "LCh-24-2000": {
+      "title": "ЛЧ-24-2000",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_LCH24",
+      "details": {
+        "inputs": [
+          "Дизельная фракция",
+          "ВСГ риформинга",
+          "Лёгкий газойль КК (ЛГКК)",
+          "Водород",
+          "Бензин коксования",
+          "Газойль висбрекинга",
+          "Топливный газ на печи",
+          "Оборотная вода (подача)"
+        ],
+        "outputs": [
+          "ДТ Евро-5",
+          "ДТ зимнее (изодепарафинизация)",
+          "Насыщенный амин / H2S",
+          "Оборотная вода (возврат)",
+          "Промстоки"
+        ],
+        "equipment": []
+      }
+    },
+    "LCh-35-11-1000": {
+      "title": "ЛЧ-35-11-1000",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P0",
+      "editorLabel": "Unit_LCH35",
+      "details": {
+        "inputs": [
+          "Тяжёлая нафта (85–180 °С)",
+          "Нафта гидрокрекинга",
+          "Топливный газ на печи"
+        ],
+        "outputs": [
+          "Риформат",
+          "ВСГ",
+          "Газ стабилизации",
+          "Факельные сбросы"
+        ],
+        "equipment": []
+      }
+    },
+    "MTBE": {
+      "title": "МТБЭ",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_MTBE",
+      "details": {
+        "inputs": [
+          "Бутан-бутиленовая фракция"
+        ],
+        "outputs": [
+          "МТБЭ / олигомеризат",
+          "Отработанная ББФ"
+        ],
+        "equipment": [
+          "Контроллер MTBE",
+          "Контроллер OLG"
+        ]
+      }
+    },
+    "TAME": {
+      "title": "ТАМЭ",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_TAME",
+      "details": {
+        "inputs": [
+          "Бутан-бутиленовая фракция",
+          "Отработанная ББФ",
+          "Серная кислота (свежая)"
+        ],
+        "outputs": [
+          "Алкилат",
+          "Отработанная серная кислота",
+          "Промстоки"
+        ],
+        "equipment": []
+      }
+    },
+    "UPB": {
+      "title": "УПБ",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_UPB",
+      "details": {
+        "inputs": [
+          "Гудрон",
+          "Топливный газ на печи"
+        ],
+        "outputs": [
+          "Битум дорожный",
+          "Битум"
+        ],
+        "equipment": []
+      }
+    },
+    "UPS": {
+      "title": "УПС",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_UPS",
+      "details": {
+        "inputs": [
+          "Кислый газ (H2S)"
+        ],
+        "outputs": [
+          "Сера (жидкая/гранулированная)",
+          "Промстоки"
+        ],
+        "equipment": []
+      }
+    },
+    "UPV_KGPN": {
+      "title": "УПВ (КГПН)",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_UPV",
+      "details": {
+        "inputs": [
+          "Насыщенный амин / H2S",
+          "Природный газ"
+        ],
+        "outputs": [
+          "Кислый газ (H2S)",
+          "Водород"
+        ],
+        "equipment": []
+      }
+    },
+    "UUG": {
+      "title": "УУГ",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P1",
+      "editorLabel": "Unit_UUG",
+      "details": {
+        "inputs": [
+          "Факельные сбросы"
+        ],
+        "outputs": [
+          "Утилизированный газ (в топливную сеть)"
+        ],
+        "equipment": []
+      }
+    },
+    "UZK": {
+      "title": "УЗК",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "MNPZ.P3",
+      "editorLabel": "Unit_UZK",
+      "details": {
+        "inputs": [
+          "Гудрон",
+          "Топливный газ на печи",
+          "Оборотная вода (подача)"
+        ],
+        "outputs": [
+          "Газойли коксования",
+          "Бензин коксования",
+          "Нефтяной кокс",
+          "Газ коксования",
+          "Факельные сбросы",
+          "Оборотная вода (возврат)",
+          "Промстоки"
+        ],
+        "equipment": []
+      }
+    },
+    "unit.VISB": {
+      "title": "VISB · без паспорта",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_VISB",
+      "details": {}
+    },
+    "XVP": {
+      "title": "ХВП",
+      "type": "Installation",
+      "location": "MNPZ",
+      "function": "",
+      "editorLabel": "Unit_XVP",
+      "details": {
+        "inputs": [
+          "Оборотная вода (возврат)",
+          "Очищенная вода (возврат в оборот)"
+        ],
+        "outputs": [
+          "Оборотная вода (подача)"
+        ],
+        "equipment": []
+      }
+    }
+  },
+  "metrics": {
+    "CDS": [
+      {
+        "id": "plan_exec",
+        "title": "Исполнение плана",
+        "unit": "%",
+        "plan": 100.0,
+        "fact": 98.2,
+        "delta": "−1,8 п.п.",
+        "st": 2
+      },
+      {
+        "id": "brn",
+        "title": "БРН: ресурс нефти",
+        "unit": "тыс. т",
+        "plan": 4353.0,
+        "fact": 4302.8,
+        "delta": "−1,1 %",
+        "st": 2
+      },
+      {
+        "id": "brn_gap",
+        "title": "БРН: невязка",
+        "unit": "%",
+        "plan": 0.0,
+        "fact": 0.067,
+        "delta": "допуск ≤ 0,2 %",
+        "st": 1
+      },
+      {
+        "id": "crude",
+        "title": "Переработка (3 НПЗ)",
+        "unit": "тыс. т",
+        "plan": 3425.003,
+        "fact": 3409.282,
+        "delta": "−0,5 %",
+        "st": 1
+      },
+      {
+        "id": "out_ship",
+        "title": "Выпуск / сбыт НП",
+        "unit": "тыс. т",
+        "plan": 3045.8,
+        "fact": 3010.2,
+        "delta": "−1,2 %",
+        "st": 2
+      }
+    ],
+    "MNPZ": [
+      {
+        "id": "crude",
+        "title": "Переработка нефти",
+        "unit": "тыс. т",
+        "plan": 345.003,
+        "fact": 346.282,
+        "delta": "+0,4 %",
+        "st": 1
+      },
+      {
+        "id": "yield",
+        "title": "Выход светлых",
+        "unit": "%",
+        "plan": 62.74,
+        "fact": 61.66,
+        "delta": "−1,1 п.п.",
+        "st": 3
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 92.0,
+        "delta": "−3,0 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.1,
+        "delta": "−0,4 п.п.",
+        "st": 2
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 65951.0,
+        "fact": 59572.0,
+        "delta": "−9,7 %",
+        "st": 0
+      }
+    ],
+    "FLEET": [
+      {
+        "id": "ship_crude",
+        "title": "Перевезено нефти (сдано на «Умбу»)",
+        "unit": "тыс. т",
+        "plan": 920.0,
+        "fact": 919.4,
+        "delta": "−0,1 %",
+        "st": 1
+      },
+      {
+        "id": "trips",
+        "title": "Рейсы танкеров",
+        "unit": "шт.",
+        "plan": 21,
+        "fact": 20,
+        "delta": "−4,8 %",
+        "st": 1
+      },
+      {
+        "id": "load",
+        "title": "Загрузка танкеров (груз / дедвейт)",
+        "unit": "%",
+        "plan": 92.6,
+        "fact": 92.4,
+        "delta": "−0,1 п.п.",
+        "st": 1
+      }
+    ],
+    "MNPZ.P0": [
+      {
+        "id": "crude",
+        "title": "Переработка нефти",
+        "unit": "тыс. т",
+        "plan": 165.003,
+        "fact": 166.399,
+        "delta": "+0,8 %",
+        "st": 1
+      },
+      {
+        "id": "light",
+        "title": "Выработка светлых",
+        "unit": "тыс. т",
+        "plan": 63.546,
+        "fact": 61.905,
+        "delta": "−2,6 %",
+        "st": 2
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 88.6,
+        "delta": "−6,4 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.2,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 25060.0,
+        "fact": 22504.0,
+        "delta": "−10,2 %",
+        "st": 0
+      }
+    ],
+    "MNPZ.P1": [
+      {
+        "id": "light",
+        "title": "Выработка светлых",
+        "unit": "тыс. т",
+        "plan": 34.799,
+        "fact": 34.52,
+        "delta": "−0,8 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 93.6,
+        "delta": "−1,4 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.1,
+        "delta": "−0,4 п.п.",
+        "st": 2
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 14510.0,
+        "fact": 13283.0,
+        "delta": "−8,5 %",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 81.3,
+        "delta": "+1,3 п.п.",
+        "st": 0
+      }
+    ],
+    "MNPZ.P2": [
+      {
+        "id": "crude",
+        "title": "Переработка нефти",
+        "unit": "тыс. т",
+        "plan": 180.0,
+        "fact": 179.883,
+        "delta": "−0,1 %",
+        "st": 1
+      },
+      {
+        "id": "light",
+        "title": "Выработка светлых",
+        "unit": "тыс. т",
+        "plan": 52.955,
+        "fact": 52.531,
+        "delta": "−0,8 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 93.5,
+        "delta": "−1,5 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.0,
+        "delta": "−0,5 п.п.",
+        "st": 2
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 19783.0,
+        "fact": 17609.0,
+        "delta": "−11,0 %",
+        "st": 0
+      }
+    ],
+    "MNPZ.P3": [
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 852.0,
+        "fact": 714.0,
+        "delta": "−16,2 %",
+        "st": 0
+      },
+      {
+        "id": "heat",
+        "title": "ТЭР: тепло",
+        "unit": "Гкал",
+        "plan": 2202.0,
+        "fact": 2108.0,
+        "delta": "−4,3 %",
+        "st": 0
+      }
+    ],
+    "MNPZ.P4": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 93.9,
+        "delta": "−1,1 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.1,
+        "delta": "−0,4 п.п.",
+        "st": 2
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1323.0,
+        "fact": 1251.0,
+        "delta": "−5,4 %",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 83.1,
+        "delta": "+3,1 п.п.",
+        "st": 0
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 6813.0,
+        "fact": 6129.0,
+        "delta": "−10,0 %",
+        "st": 0
+      }
+    ],
+    "MNPZ.P5": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.7,
+        "delta": "−0,3 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.3,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1976.0,
+        "fact": 1832.0,
+        "delta": "−7,3 %",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 81.7,
+        "delta": "+1,7 п.п.",
+        "st": 0
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 8520.0,
+        "fact": 7160.0,
+        "delta": "−16,0 %",
+        "st": 0
+      }
+    ],
+    "MNPZ.P6": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.5,
+        "delta": "−0,5 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 98.9,
+        "delta": "−0,6 п.п.",
+        "st": 2
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 3294.0,
+        "fact": 3090.0,
+        "delta": "−6,2 %",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.2,
+        "delta": "+2,2 п.п.",
+        "st": 0
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 5112.0,
+        "fact": 4613.0,
+        "delta": "−9,8 %",
+        "st": 0
+      }
+    ],
+    "ASB_KT": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 93.1,
+        "delta": "−1,9 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.0,
+        "delta": "−0,5 п.п.",
+        "st": 2
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.5,
+        "delta": "+2,5 п.п.",
+        "st": 0
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 147.0,
+        "fact": 145.0,
+        "delta": "−1,3 %",
+        "st": 1
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 757.0,
+        "fact": 683.0,
+        "delta": "−9,8 %",
+        "st": 0
+      }
+    ],
+    "AVT-6": [
+      {
+        "id": "crude",
+        "title": "Переработка нефти",
+        "unit": "тыс. т",
+        "plan": 165.003,
+        "fact": 166.399,
+        "delta": "+0,8 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 55.4,
+        "fact": 54.6,
+        "delta": "−1,4 %",
+        "st": 2
+      },
+      {
+        "id": "yield",
+        "title": "Выход светлых",
+        "unit": "%",
+        "plan": 48.0,
+        "fact": 47.3,
+        "delta": "−0,7 п.п.",
+        "st": 2
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 89.4,
+        "delta": "−5,6 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 100.0,
+        "delta": "+0,5 п.п.",
+        "st": 0
+      }
+    ],
+    "BOV-8A": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.5,
+        "delta": "−0,5 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.3,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.9,
+        "delta": "+2,9 п.п.",
+        "st": 0
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 247.0,
+        "fact": 236.0,
+        "delta": "−4,5 %",
+        "st": 0
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 1065.0,
+        "fact": 911.0,
+        "delta": "−14,5 %",
+        "st": 0
+      }
+    ],
+    "G-43-107": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 55.29,
+        "fact": 55.82,
+        "delta": "+1,0 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 19.967,
+        "fact": 19.86,
+        "delta": "−0,5 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.6,
+        "delta": "−0,4 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 98.9,
+        "delta": "−0,6 п.п.",
+        "st": 2
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 83.2,
+        "delta": "+3,2 п.п.",
+        "st": 0
+      }
+    ],
+    "GFU-2": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 23.54,
+        "fact": 23.73,
+        "delta": "+0,8 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 2.783,
+        "fact": 2.755,
+        "delta": "−1,0 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 89.0,
+        "delta": "−6,0 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.8,
+        "delta": "+0,3 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 85.3,
+        "delta": "+5,3 п.п.",
+        "st": 0
+      }
+    ],
+    "GOBKK": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 42.14,
+        "fact": 42.22,
+        "delta": "+0,2 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 9.128,
+        "fact": 8.976,
+        "delta": "−1,7 %",
+        "st": 2
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 92.2,
+        "delta": "−2,8 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.2,
+        "delta": "−0,3 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 79.0,
+        "delta": "−1,0 п.п.",
+        "st": 2
+      }
+    ],
+    "KCA": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 23.49,
+        "fact": 23.51,
+        "delta": "+0,1 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 87.3,
+        "delta": "−7,7 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 95.0,
+        "delta": "−4,5 п.п.",
+        "st": 3
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.9,
+        "delta": "+2,9 п.п.",
+        "st": 0
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1790.0,
+        "fact": 1706.0,
+        "delta": "−4,7 %",
+        "st": 0
+      }
+    ],
+    "LCh-24-2000": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 43.04,
+        "fact": 43.04,
+        "delta": "±0,0 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 11.132,
+        "fact": 10.73,
+        "delta": "−3,6 %",
+        "st": 3
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 88.2,
+        "delta": "−6,8 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 100.0,
+        "delta": "+0,5 п.п.",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 85.6,
+        "delta": "+5,6 п.п.",
+        "st": 0
+      }
+    ],
+    "LCh-35-11-1000": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 33.74,
+        "fact": 33.74,
+        "delta": "±0,0 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 9.277,
+        "fact": 8.92,
+        "delta": "−3,8 %",
+        "st": 3
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 88.4,
+        "delta": "−6,6 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 100.0,
+        "delta": "+0,5 п.п.",
+        "st": 0
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.6,
+        "delta": "+2,6 п.п.",
+        "st": 0
+      }
+    ],
+    "MTBE": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 25.43,
+        "fact": 25.54,
+        "delta": "+0,5 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 3.423,
+        "fact": 3.415,
+        "delta": "−0,2 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 92.3,
+        "delta": "−2,7 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.1,
+        "delta": "−0,4 п.п.",
+        "st": 2
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 83.0,
+        "delta": "+3,0 п.п.",
+        "st": 0
+      }
+    ],
+    "TAME": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 22.31,
+        "fact": 22.31,
+        "delta": "±0,0 %",
+        "st": 1
+      },
+      {
+        "id": "take",
+        "title": "Отбор светлых",
+        "unit": "тыс. т",
+        "plan": 2.282,
+        "fact": 2.27,
+        "delta": "−0,5 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 92.1,
+        "delta": "−2,9 п.п.",
+        "st": 2
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.3,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 82.1,
+        "delta": "+2,1 п.п.",
+        "st": 0
+      }
+    ],
+    "UPB": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 25.32,
+        "fact": 25.58,
+        "delta": "+1,0 %",
+        "st": 0
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 88.2,
+        "delta": "−6,8 п.п.",
+        "st": 3
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.5,
+        "delta": "±0,0 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 84.3,
+        "delta": "+4,3 п.п.",
+        "st": 0
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1790.0,
+        "fact": 1545.0,
+        "delta": "−13,7 %",
+        "st": 0
+      }
+    ],
+    "UPS": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 21.08,
+        "fact": 20.87,
+        "delta": "−1,0 %",
+        "st": 2
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.7,
+        "delta": "−0,3 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 98.9,
+        "delta": "−0,6 п.п.",
+        "st": 2
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 79.4,
+        "delta": "−0,6 п.п.",
+        "st": 1
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1451.0,
+        "fact": 1294.0,
+        "delta": "−10,8 %",
+        "st": 0
+      }
+    ],
+    "UPV_KGPN": [
+      {
+        "id": "feed",
+        "title": "Загрузка",
+        "unit": "тыс. т",
+        "plan": 20.22,
+        "fact": 20.22,
+        "delta": "±0,0 %",
+        "st": 1
+      },
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 94.3,
+        "delta": "−0,7 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.3,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 79.8,
+        "delta": "−0,2 п.п.",
+        "st": 1
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 1451.0,
+        "fact": 1319.0,
+        "delta": "−9,1 %",
+        "st": 0
+      }
+    ],
+    "UZK": [
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 284.0,
+        "fact": 232.0,
+        "delta": "−18,2 %",
+        "st": 0
+      },
+      {
+        "id": "heat",
+        "title": "ТЭР: тепло",
+        "unit": "Гкал",
+        "plan": 734.0,
+        "fact": 681.0,
+        "delta": "−7,1 %",
+        "st": 0
+      }
+    ],
+    "XVP": [
+      {
+        "id": "gtr",
+        "title": "GTR",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 95.7,
+        "delta": "+0,7 п.п.",
+        "st": 1
+      },
+      {
+        "id": "disc",
+        "title": "Техдисциплина",
+        "unit": "%",
+        "plan": 99.5,
+        "fact": 99.0,
+        "delta": "−0,5 п.п.",
+        "st": 2
+      },
+      {
+        "id": "soi",
+        "title": "SOI",
+        "unit": "%",
+        "plan": 80.0,
+        "fact": 81.3,
+        "delta": "+1,3 п.п.",
+        "st": 0
+      },
+      {
+        "id": "fuel",
+        "title": "ТЭР: топливо",
+        "unit": "т.у.т.",
+        "plan": 366.0,
+        "fact": 362.0,
+        "delta": "−1,2 %",
+        "st": 1
+      },
+      {
+        "id": "power",
+        "title": "ТЭР: электроэнергия",
+        "unit": "тыс. кВт·ч",
+        "plan": 568.0,
+        "fact": 522.0,
+        "delta": "−8,2 %",
+        "st": 0
+      }
+    ],
+    "MLSP": [
+      {
+        "id": "prod",
+        "title": "Добыча нефти",
+        "unit": "тыс. т",
+        "plan": 280.0,
+        "fact": 286.4,
+        "delta": "+2,3 %",
+        "st": 0
+      },
+      {
+        "id": "ship_crude",
+        "title": "Отгрузка нефти",
+        "unit": "тыс. т",
+        "plan": 270.0,
+        "fact": 268.6,
+        "delta": "−0,5 %",
+        "st": 1
+      },
+      {
+        "id": "trips",
+        "title": "Рейсы танкеров",
+        "unit": "шт.",
+        "plan": 4,
+        "fact": 4,
+        "delta": "±0,0 %",
+        "st": 1
+      },
+      {
+        "id": "stock",
+        "title": "Запасы",
+        "unit": "%",
+        "plan": 100.0,
+        "fact": 95.5,
+        "delta": "−4,5 п.п.",
+        "st": 1
+      },
+      {
+        "id": "load",
+        "title": "Загрузка",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 97.1,
+        "delta": "+2,1 п.п.",
+        "st": 0
+      }
+    ],
+    "UMBA": [
+      {
+        "id": "recv",
+        "title": "Приём нефти",
+        "unit": "тыс. т",
+        "plan": 920.0,
+        "fact": 919.4,
+        "delta": "−0,1 %",
+        "st": 1
+      },
+      {
+        "id": "ship_crude",
+        "title": "Отгрузка нефти на экспорт",
+        "unit": "тыс. т",
+        "plan": 900.0,
+        "fact": 872.0,
+        "delta": "−3,1 %",
+        "st": 3
+      },
+      {
+        "id": "stock",
+        "title": "Запасы",
+        "unit": "%",
+        "plan": 100.0,
+        "fact": 99.0,
+        "delta": "−1,0 п.п.",
+        "st": 1
+      }
+    ],
+    "AT": [
+      {
+        "id": "ship_crude",
+        "title": "Отгрузка нефти",
+        "unit": "тыс. т",
+        "plan": 650.0,
+        "fact": 611.3,
+        "delta": "−6,0 %",
+        "st": 3
+      },
+      {
+        "id": "trips",
+        "title": "Рейсы танкеров",
+        "unit": "шт.",
+        "plan": 17,
+        "fact": 16,
+        "delta": "−5,9 %",
+        "st": 2
+      },
+      {
+        "id": "stock",
+        "title": "Запасы",
+        "unit": "%",
+        "plan": 100.0,
+        "fact": 94.7,
+        "delta": "−5,3 п.п.",
+        "st": 2
+      },
+      {
+        "id": "load",
+        "title": "Загрузка",
+        "unit": "%",
+        "plan": 95.0,
+        "fact": 92.4,
+        "delta": "−2,6 п.п.",
+        "st": 2
+      }
+    ]
+  },
+  "chains": [
+    {
+      "id": "GAS",
+      "title": "Бензины АИ-92/95",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Лёгкая нафта → изомеризация (275 + 330 тыс. т/год), тяжёлая нафта 600 тыс. т/год → риформинг ЛЧ-35-11/1000, вакуумный газойль → каткрекинг Г-43-107.",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "Риформинг ЛЧ-35-11/1000 и компоненты бензина",
+          "target": "LCh-35-11-1000",
+          "messages": [
+            "Каталитический риформинг тяжёлой нафты: загрузка план 33,74 · факт 33,74 тыс. т, риформат — основа АИ-95.",
+            "Каткрекинг Г-43-107: 19,860 тыс. т бензина, ГОБКК (гидроочистка бензина КК) 8,976, изомеризат, алкилат и МТБЭ → станция смешения."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Компаундирование и товарный парк бензинов",
+          "target": "ASB_KT",
+          "messages": [
+            "Компаундирование АИ-92/95/100 (риформат, изомеризат, бензин КК, алкилат, МТБЭ) → парки P_GAS и P_GAS2.",
+            "Отгрузка бензинов за месяц: план 56,076 · факт 56,429 тыс. т; выработка светлых 151,301 / 148,956 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка бензинов: автоналив и ЖД",
+          "target": "",
+          "messages": [
+            "КАМАЗ-65116 + ППЦ-32 (бензовоз, 5 секций): 32 м³ (~24 т АИ-95) за рейс; на НБ «Южная» ~40 рейсов/сут.",
+            "Авто: план 84,9 · факт 82,7 тыс. т; ЖД: 49,2 / 50,3 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "НБ «Южная»: приём АИ-92/95",
+          "target": "",
+          "messages": [
+            "Автоприём МНПЗ: АИ-92/95, ДТ, кокс. Приём за месяц план 52,6 · факт 52,1 тыс. т.",
+            "План 30,0 · факт 29,6 тыс. т (−1,3 %): недобор риформата не закрыт — АИ-95 на АЗС с перебоями.",
+            "Цепочка МЛСП → «Умба» → МН → МНПЗ → НБ «Южная» пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "Depots"
+        }
+      ]
+    },
+    {
+      "id": "DT",
+      "title": "Дизельное топливо",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Дизельная фракция: «Евро+» 1 380 и АВТ-6 1 150 тыс. т/год → гидроочистка ЛЧ-24-2000; вакуумный газойль → Г-43-107 (лёгкий газойль КК в ДТ).",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "Гидроочистка ДТ ЛЧ-24-2000 и изодепарафинизация",
+          "target": "LCh-24-2000",
+          "messages": [
+            "Гидроочистка дизельной фракции до Евро-5 и изодепарафинизация (зимнее ДТ): загрузка план 43,04 · факт 43,04 тыс. т.",
+            "Прямогонная дизельная фракция + ЛГКК Г-43-107 (300 тыс. т/год) + газойль висбрекинга (100)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Товарный парк ДТ (P_DT, P_DT2)",
+          "target": "",
+          "messages": [
+            "ДТ Евро-5 → P_DT (2 600 тыс. т/год), зимнее ДТ → P_DT2 (500).",
+            "План 62,100 · факт 62,437 тыс. т за месяц; недобор ЛЧ-24-2000 пока покрыт запасом парка."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка ДТ: ЖД-эстакада, МНПП, автоналив",
+          "target": "",
+          "messages": [
+            "ТЭМ18ДМ (маневровый тепловоз): маршрут 20 цистерн × ~60 т = 1,2 тыс. т (модель).",
+            "ЖД: план 49,2 · факт 50,3; труба (МНПП): 89,4 / 90,3; авто: 84,9 / 82,7 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "НБ «Восточная»: приём ДТ по ЖД",
+          "target": "",
+          "messages": [
+            "ЖД-приём МНПЗ: ДТ и мазут. Приём за месяц план 30,8 · факт 31,7 тыс. т.",
+            "План 18,0 · факт 17,6 тыс. т (−2,2 %): маршрут задержан, запас ДТ на нефтебазе ниже норматива.",
+            "Цепочка до НБ «Восточная» пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "Depots"
+        }
+      ]
+    },
+    {
+      "id": "TS1",
+      "title": "Авиакеросин ТС-1",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Керосиновая фракция: АВТ-6 450 и «Евро+» 540 тыс. т/год → парк ТС-1. Гидрокрекинг КГПН (ещё 300 тыс. т/год) не введён — в кейсе не участвует.",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "ЭЛОУ-АВТ-6, колонна К-2: вывод керосина ТС-1",
+          "target": "AVT-6",
+          "messages": [
+            "Атмосферная колонна АВТ-6: боковой погон 140–240 °С — керосин ТС-1. Температура вывода 207 °С при норме 215, TIC в ручном режиме.",
+            "План 55,4 · факт 54,6 тыс. т; выход светлых 48,0 / 47,3 %."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Парк авиакеросина ТС-1",
+          "target": "",
+          "messages": [
+            "Поступление с АВТ-6 и «Евро+»; паспортизация партии ТС-1 (Нефтеконтроль) перед перекачкой.",
+            "План 19,135 · факт 18,428 тыс. т (−3,7 %) — недобор К-2 ≈ 707 т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка ТС-1: трубопровод в ТЗК и резерв ЖД",
+          "target": "",
+          "messages": [
+            "ТС-1 по трубопроводу в ТЗК «Аэропорт»: план 16,6 тыс. т за месяц (~535 т/сут).",
+            "Резервный ЖД-налив ТС-1 (ТЭМ18ДМ (маневровый тепловоз), 16 цистерн): 2,535 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "ТЗК «Аэропорт»: приём ТС-1",
+          "target": "",
+          "messages": [
+            "Топливозаправочный комплекс: приём ТС-1 по трубопроводу, заправка рейсов.",
+            "План 16,6 · факт 15,9 тыс. т (−4,3 %); запас 3,7 сут при нормативе 5.",
+            "Цепочка до ТЗК «Аэропорт» пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "MNPZ"
+        }
+      ]
+    },
+    {
+      "id": "MAZUT",
+      "title": "Мазут",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Гудрон АВТ-6 → висбрекинг (700 тыс. т/год), вакуумный газойль → Г-43-107 (тяжёлый газойль КК — компонент мазута).",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "Висбрекинг и каткрекинг: компоненты мазута",
+          "target": "",
+          "messages": [
+            "Загрузка план 24,27 · факт 24,40 тыс. т; остаток висбрекинга → парк мазута.",
+            "С Г-43-107 — 200 тыс. т/год в мазут М-100."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Парк мазута",
+          "target": "",
+          "messages": [
+            "Мазут М-100 и топливо нефтяное.",
+            "План 43,796 · факт 43,817 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка мазута по ЖД",
+          "target": "",
+          "messages": [
+            "ТЭМ18ДМ (маневровый тепловоз): 14 цистерн мазута.",
+            "План 49,2 · факт 50,3 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "НБ «Восточная»: приём мазута",
+          "target": "",
+          "messages": [
+            "ЖД-приём МНПЗ: ДТ и мазут.",
+            "План 12,8 · факт 14,1 тыс. т.",
+            "Цепочка пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "Depots"
+        }
+      ]
+    },
+    {
+      "id": "LPG",
+      "title": "СУГ",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Головки стабилизации АВТ-6 и «Евро+» → ГФУ; вакуумный газойль → Г-43-107 (пропан-пропиленовая фракция).",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "ГФУ-2 и каткрекинг Г-43-107: СУГ",
+          "target": "GFU-2",
+          "messages": [
+            "Газофракционирование: загрузка план 23,54 · факт 23,73 тыс. т.",
+            "180 тыс. т/год пропан-пропиленовой фракции в парк СУГ."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Парк СУГ",
+          "target": "",
+          "messages": [
+            "ПА/ПБА, ПБТ, ППФ, ФББ.",
+            "План 6,883 · факт 6,936 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка СУГ: автоналив и ЖД",
+          "target": "",
+          "messages": [
+            "КАМАЗ-65116 + ППЦТ-36 (газовоз СУГ).",
+            "План 84,9 · факт 82,7 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "НБ «Западная»: приём СУГ",
+          "target": "",
+          "messages": [
+            "Автоприём МНПЗ: битум и СУГ.",
+            "План 6,3 · факт 5,8 тыс. т.",
+            "Цепочка пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "Depots"
+        }
+      ]
+    },
+    {
+      "id": "BIT",
+      "title": "Битум",
+      "steps": [
+        {
+          "id": "supply_mlsp",
+          "title": "Добыча и налив на МЛСП «Приразломная»",
+          "target": "",
+          "messages": [
+            "Добыча за октябрь: план 280,0 · факт 286,4 тыс. т (+2,3 %). Нефть ARCO, налив челночных танкеров Arc6.",
+            "«Михаил Ульянов» (Arc6, DWT 70 тыс. т): партия рейса 68,3 тыс. т при плане партии 67,5; налив 22 ч.",
+            "Отгрузка МЛСП: план 270,0 · факт 268,6 тыс. т, рейсов 4 из 4 → ПНХ «Умба», 493 мор. миль."
+          ],
+          "layer": "MLSP"
+        },
+        {
+          "id": "tanker",
+          "title": "Переход танкера МЛСП → ПНХ «Умба»",
+          "target": "",
+          "messages": [
+            "«Михаил Ульянов»: 68,3 тыс. т нефти, 493 мор. миль, 13 уз — 37,9 ч в пути; ледокол не нужен.",
+            "Ожидание погоды у платформы 10 ч (волнение > 3 м) заложено в цикл 372 ч; средняя загрузка рейса 95,9 %.",
+            "Перевезено на «Умбу» за месяц: план 920,0 · факт 919,4 тыс. т (линии АТ и МЛСП)."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "umba",
+          "title": "ПНХ «Умба»: приём и распределение нефти",
+          "target": "",
+          "messages": [
+            "Плавучее нефтехранилище в Кольском заливе: приём с танкеров АТ и МЛСП — план 920,0 · факт 919,4 тыс. т.",
+            "Слив танкера 30 ч; запас хранилища 99,0 % норматива.",
+            "Экспорт: план 900,0 · факт 872,0 тыс. т (−3,1 %). Поставка на МНПЗ в псевдо-ЦДС — условно, по системе МН."
+          ],
+          "layer": "UMBA"
+        },
+        {
+          "id": "pipeline",
+          "title": "Поставка по системе МН до узла приёма МНПЗ",
+          "target": "",
+          "messages": [
+            "Псевдо-ЦДС: поставка по системе магистральных нефтепроводов до узла приёма МНПЗ. На сцене — отрезок МН «Ярославль–Москва» Ду 700 (отрезок у узла приёма) с северо-востока.",
+            "Поставка по МН на МНПЗ: план 343,0 · факт 340,9 тыс. т (−0,6 %).",
+            "Ресурс нефти ЦДС: план 4 353,0 · факт 4 302,8 тыс. т; невязка баланса 0,067 % (допуск 0,2 %)."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "crude_park",
+          "title": "Узел приёма → сырьевой парк МНПЗ",
+          "target": "",
+          "messages": [
+            "Поток SM_Flow_000: нефть сырая, 2 374 м трубопровода по заводу, ~11 млн т/год.",
+            "Резервуары Р-503, Р-504, Р-505… (8 шт.). Δ запаса за месяц −5,5 тыс. т; запасы МНПЗ 95,5 % норматива.",
+            "Переработка: ЭЛОУ-АВТ-6 166,4 · «Евро+» (с.100) 179,9 тыс. т; итого план 345,0 · факт 346,3."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "select",
+          "title": "Выбор продукта",
+          "target": "",
+          "messages": [
+            "Бензины АИ-92/95 · ДТ · авиакеросин ТС-1 · мазут · СУГ · битум. Камера покажет цепочку установок до товарного парка.",
+            "Светлые: план 151,3 · факт 149,0 тыс. т; тёмные 77,7 / 80,2; СУГ 6,8 / 6,7."
+          ],
+          "layer": "Map"
+        },
+        {
+          "id": "primary",
+          "title": "Первичная перегонка: ЭЛОУ-АВТ-6 и «Евро+»",
+          "target": "AVT-6",
+          "messages": [
+            "Обессоливание и атмосферно-вакуумная перегонка: АВТ-6 166,4 тыс. т, «Евро+» с.100 179,9 тыс. т за месяц.",
+            "Гудрон «Евро+» (600 тыс. т/год) → установка производства битума.",
+            "МНПЗ: план 62,74 · факт 61,66 % — отклонение −1,08 п.п."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "unit",
+          "title": "УПБ: окисление гудрона",
+          "target": "UPB",
+          "messages": [
+            "Производство дорожного битума БНД: загрузка план 25,32 · факт 25,58 тыс. т.",
+            "Окисление гудрона воздухом в колоннах; налив с установки без товарного парка."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "park",
+          "title": "Битумное хозяйство и налив",
+          "target": "",
+          "messages": [
+            "Битум дорожный (400 тыс. т/год авто) и битум ЖД (150).",
+            "План 35,525 · факт 35,290 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "ship",
+          "title": "Отгрузка битума: битумовозы",
+          "target": "",
+          "messages": [
+            "МАЗ-6430 + ППЦБ-26 (битумовоз, термоизоляция).",
+            "План 84,9 · факт 82,7 тыс. т."
+          ],
+          "layer": "MNPZ"
+        },
+        {
+          "id": "depot",
+          "title": "НБ «Западная»: приём битума",
+          "target": "",
+          "messages": [
+            "Автоприём МНПЗ: битум и СУГ.",
+            "План 26,0 · факт 24,8 тыс. т (−4,6 %) — отклонение без кейса ИИ (сезонный спрос).",
+            "Цепочка пройдена. Вернуться к любому этапу — меню возврата."
+          ],
+          "layer": "Depots"
+        }
+      ]
+    }
+  ],
+  "review": [
+    [
+      "BOV-8A",
+      "conflictingFunction",
+      "MNPZ.P5",
+      "MNPZ.P3"
+    ],
+    [
+      "unit.COKE",
+      "unmatched"
+    ],
+    [
+      "unit.EVRO_300",
+      "unmatched"
+    ],
+    [
+      "unit.EVRO_400",
+      "unmatched"
+    ],
+    [
+      "unit.FLAREGAS",
+      "unmatched"
+    ],
+    [
+      "unit.G43_100",
+      "unmatched"
+    ],
+    [
+      "unit.ISOM",
+      "unmatched"
+    ],
+    [
+      "unit.KGPN_HC",
+      "unmatched"
+    ],
+    [
+      "UPB",
+      "conflictingFunction",
+      "MNPZ.P0",
+      "MNPZ.P4"
+    ],
+    [
+      "UPV_KGPN",
+      "conflictingFunction",
+      "MNPZ.P1",
+      "MNPZ.P3"
+    ],
+    [
+      "unit.VISB",
+      "unmatched"
+    ],
+    [
+      "XVP",
+      "conflictingFunction",
+      "MNPZ.P6",
+      "MNPZ.P3"
+    ],
+    [
+      "BR_DT",
+      "noActor"
+    ],
+    [
+      "SNM_VG",
+      "noActor"
+    ]
+  ]
+}
