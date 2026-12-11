@@ -1,4 +1,5 @@
 #include "DispatchPanel.h"
+#include "Components/EditableTextBox.h"
 #include "HAL/FileManager.h"
 #include "Misc/Paths.h"
 #include "Components/ProgressBar.h"
@@ -137,6 +138,9 @@ void UDispatchPanel::AddAction(const FString& Id,const FString& Caption){
     Body->AddChild(Action);
 }
 
+void UDispatchPanel::EditGoal(const FText& Text){
+    if(Session)Session->GoalDraft=Text.ToString();
+}
 void UDispatchPanel::Refresh(){
     Body->ClearChildren();
     MetricsBar->ClearChildren();
@@ -173,13 +177,38 @@ void UDispatchPanel::Refresh(){
         const auto& Spec=Session->Board;
         const auto& Plan=Session->BoardView;
         const bool Compare=Spec.Goal==EBoardGoal::Compare;
-        const bool Coverage=Spec.Goal==EBoardGoal::Coverage;
+        const bool Custom=!Spec.Query.IsEmpty();
+        const bool Coverage=Custom?Plan.IsCoverage:Spec.Goal==EBoardGoal::Coverage;
         const FString Area=Spec.Role.IsEmpty()?FString(TEXT("Все установки")):Model.Roles.FindRef(Spec.Role);
         Note(Body,TEXT("МНПЗ   /   Конструктор"),StreamHUD::Accent,14);
-        Note(Body,TEXT("ЦЕЛЬ"),StreamHUD::Muted,10);
-        AddAction(TEXT("board/problems"),(Spec.Goal==EBoardGoal::Exceptions?FString(TEXT("✓  ")):FString())+TEXT("Найти отклонения"));
+        Note(Body,TEXT("ВАША ЦЕЛЬ"),StreamHUD::Muted,10);
+        auto* Input=WidgetTree->ConstructWidget<UEditableTextBox>();
+        auto Style=Input->GetWidgetStyle();
+        Style.TextStyle.Font.Size=12;
+        Style.TextStyle.SetColorAndOpacity(FSlateColor(Ink));
+        Style.SetForegroundColor(FSlateColor(Ink)).SetFocusedForegroundColor(FSlateColor(Ink));
+        Style.SetBackgroundColor(FSlateColor(FLinearColor::White)).SetPadding(FMargin(8,7));
+        Style.SetBackgroundImageNormal(FSlateRoundedBoxBrush(StreamHUD::Control,StreamHUD::ControlRadius,StreamHUD::Track,1.f));
+        Style.SetBackgroundImageHovered(FSlateRoundedBoxBrush(StreamHUD::Hover,StreamHUD::ControlRadius,StreamHUD::Accent,1.f));
+        Style.SetBackgroundImageFocused(FSlateRoundedBoxBrush(StreamHUD::Control,StreamHUD::ControlRadius,StreamHUD::Accent,1.f));
+        Input->SetWidgetStyle(Style);
+        Input->SetHintText(FText::FromString(TEXT("Например, GTR ниже плана")));
+        Input->SetText(FText::FromString(Session->GoalDraft));
+        Input->OnTextChanged.AddDynamic(this,&UDispatchPanel::EditGoal);
+        Body->AddChildToVerticalBox(Input)->SetPadding(FMargin(0,3));
+        AddAction(TEXT("board/compose"),TEXT("Собрать дашборд"));
+        if(!Session->BoardNotice.IsEmpty())Note(Body,Session->BoardNotice,StreamHUD::Missing,11);
+        if(Custom)Note(Body,Spec.Query,Ink,11);
+        if(Plan.Sections.Num()>1){
+            Note(Body,TEXT("ПОКАЗАТЕЛИ"),StreamHUD::Muted,10);
+            for(int32 I=0;I<Plan.Sections.Num();++I)
+                AddAction(FString::Printf(TEXT("board/section/%d"),I),(I==Session->BoardSection?FString(TEXT("✓  ")):FString())+Plan.Sections[I].Caption);
+        }
+        Note(Body,TEXT("БЫСТРЫЙ ВЫБОР"),StreamHUD::Muted,10);
+        AddAction(TEXT("board/problems"),(!Custom&&Spec.Goal==EBoardGoal::Exceptions?FString(TEXT("✓  ")):FString())+TEXT("Найти отклонения"));
         AddAction(TEXT("board/compare"),(Compare?FString(TEXT("✓  ")):FString())+TEXT("Сравнить установки"));
-        AddAction(TEXT("board/coverage"),(Coverage?FString(TEXT("✓  ")):FString())+TEXT("Проверить данные"));
+        AddAction(TEXT("board/coverage"),(!Custom&&Coverage?FString(TEXT("✓  ")):FString())+TEXT("Проверить данные"));
+        if(!Custom){
         Note(Body,TEXT("ОБЛАСТЬ"),StreamHUD::Muted,10);
         AddAction(TEXT("board/roles"),Area+TEXT("   ▾"));
         if(Session->BoardMenu==1)for(int32 I=0;I<Plan.Roles.Num();++I)
@@ -196,16 +225,17 @@ void UDispatchPanel::Refresh(){
                 }
             }
         }else if(!Coverage)AddAction(TEXT("board/critical"),Spec.CriticalOnly?TEXT("Показать все отклонения"):TEXT("Только критические"));
+        }
         Note(Body,TEXT("МОЙ ДАШБОРД"),StreamHUD::Muted,10);
         AddAction(TEXT("board/save"),TEXT("Сохранить настройку"));
         AddAction(TEXT("board/restore"),TEXT("Открыть сохранённую"));
         AddAction(TEXT("board/reload"),TEXT("Обновить данные"));
         AddAction(TEXT("Spatial"),Session->Spatial?TEXT("Панель на экране"):TEXT("Панель в пространстве"));
         AddAction(TEXT("board/close"),TEXT("← Вернуться в ЦДС"));
-        if(!Session->BoardNotice.IsEmpty())Note(Body,Session->BoardNotice,StreamHUD::Missing,11);
         const FString Count=FString::Printf(TEXT("%d из %d"),Plan.WithData,Plan.Total);
         Tile(TEXT("МНПЗ   /   ДЕМО"),Plan.Title,Model.Period,StreamHUD::Accent);
-        Tile(TEXT("Есть показатели"),Count,Area,Ink);
+        if(Custom&&!Plan.Total){Note(Details,Plan.Explanation,StreamHUD::Missing,12);return;}
+        Tile(TEXT("Есть показатели"),Count,Custom?FString(TEXT("По запросу")):Area,Ink);
         Tile(TEXT("Без показателей"),FString::FromInt(Plan.Total-Plan.WithData),TEXT("установок"),StreamHUD::Missing);
         if(Coverage){
             Tile(TEXT("Нет привязки к функции"),FString::FromInt(Plan.Unassigned),TEXT("установок"),StreamHUD::Missing);
@@ -225,6 +255,29 @@ void UDispatchPanel::Refresh(){
             Details->AddChildToVerticalBox(BarBox)->SetPadding(FMargin(0,4,0,7));
         }
         Note(Details,Plan.Explanation,Ink,11);
+        if(!Plan.Sections.IsEmpty()){
+            {
+                const auto& Section=Plan.Sections[FMath::Clamp(Session->BoardSection,0,Plan.Sections.Num()-1)];
+                Note(Details,Section.Caption,StreamHUD::Accent,13);
+                Note(Details,FString::Printf(TEXT("Данные у %d из %d · найдено %d"),Section.Count,Plan.Total,Section.End-Section.Start),StreamHUD::Muted,10);
+                if(Section.End==Section.Start)Note(Details,!Section.Count?TEXT("Нет значений"):TEXT("Нет совпадений"),StreamHUD::Missing,11);
+                for(int32 I=Section.Start;I<Section.End;++I){
+                    const auto& Row=Plan.Items[I];
+                    auto* A=CreateWidget<UDispatchAction>(GetOwningPlayer(),ActionClass);
+                    A->Configure(Session,TEXT("board/focus/")+Row.Id,Row.Title+TEXT("  →"));
+                    Details->AddChildToVerticalBox(A)->SetPadding(FMargin(0,5,0,0));
+                    Note(Details,(Row.Severity==3?FString(TEXT("Критично · ")):FString())+Row.Detail,Row.Severity==3?StreamHUD::Critical:Ink,11);
+                    if(Section.Bars){
+                        auto* Bar=WidgetTree->ConstructWidget<UProgressBar>();
+                        Bar->SetPercent(float(FMath::Abs(Row.Value)/Section.Scale));
+                        Bar->SetFillColorAndOpacity(StreamHUD::Accent);
+                        auto* Box=WidgetTree->ConstructWidget<USizeBox>();
+                        Box->SetHeightOverride(4);Box->SetContent(Bar);Details->AddChild(Box);
+                    }
+                }
+            }
+            return;
+        }
         if(Compare&&Plan.WithData==1)Note(Details,TEXT("Есть только одна установка. Для сравнения нужна вторая."),StreamHUD::Missing,11);
         if(Plan.Total==0)Note(Details,TEXT("В области нет установок."),StreamHUD::Missing,12);
         else if(Plan.MissingChoice||(!Coverage&&!Plan.WithData))Note(Details,TEXT("Нет сопоставимых данных."),StreamHUD::Missing,12);
@@ -483,12 +536,24 @@ void UDispatchSession::Execute(const FString& Id){
             BoardOpen=false;BoardMenu=0;Panel->Refresh();return;
         }
         BoardNotice.Reset();
+        if(Id.StartsWith(TEXT("board/section/"))){
+            const int32 Index=FCString::Atoi(*Id.Mid(14));
+            if(BoardView.Sections.IsValidIndex(Index)){BoardSection=Index;Panel->Refresh();}
+            return;
+        }
         if(Id==TEXT("board/roles")||Id==TEXT("board/metrics")){
             const int32 Mode=Id==TEXT("board/roles")?1:2;
             BoardMenu=BoardMenu==Mode?0:Mode;Panel->Refresh();return;
         }
         BoardMenu=0;
-        if(Id==TEXT("board/compare"))Board.Goal=EBoardGoal::Compare;
+        if(Id==TEXT("board/compare")||Id==TEXT("board/problems")||Id==TEXT("board/coverage"))Board.Query.Reset();
+        if(Id==TEXT("board/compose")){
+            const FString Query=GoalDraft.TrimStartAndEnd();
+            const auto Result=FBoardPlan::Compose(Domain,Query);
+            if(!Result.Total){BoardNotice=Result.Explanation;Panel->Refresh();return;}
+            Board=FBoardSpec{};Board.Query=Query;BoardSection=0;
+        }
+        else if(Id==TEXT("board/compare"))Board.Goal=EBoardGoal::Compare;
         else if(Id==TEXT("board/problems"))Board.Goal=EBoardGoal::Exceptions;
         else if(Id==TEXT("board/coverage"))Board.Goal=EBoardGoal::Coverage;
         else if(Id==TEXT("board/critical"))Board.CriticalOnly=!Board.CriticalOnly;
@@ -507,7 +572,7 @@ void UDispatchSession::Execute(const FString& Id){
             FBoardSpec Saved;
             if(!Saved.Restore())BoardNotice=TEXT("Нет доступной настройки");
             else if(!Saved.Role.IsEmpty()&&!Domain.Roles.Contains(Saved.Role))BoardNotice=TEXT("Сохранённая область недоступна");
-            else{Board=Saved;BoardNotice=TEXT("Настройка загружена");}
+            else{Board=Saved;BoardSection=0;GoalDraft=Board.Query;BoardNotice=TEXT("Настройка загружена");}
         }else if(Id==TEXT("board/reload")){
             FDispatchDomain Next;
             if(Next.Load()){Domain=MoveTemp(Next);BoardNotice=TEXT("Снимок перечитан");}
@@ -676,6 +741,27 @@ void UDispatchSession::Check(){
     Execute(TEXT("board/reload"));OK &= BoardNotice==TEXT("Снимок перечитан");
     Board=FBoardSpec{};Execute(TEXT("board/open"));
     UE_LOG(LogTemp,Display,TEXT("BOARD_CHECK %s objects=%d coverage=%d alerts=%d critical=%d results=%d"),OK?TEXT("PASS"):TEXT("FAIL"),BoardView.Total,BoardView.WithData,BoardView.Alerts,BoardView.Critical,BoardView.Items.Num());
+    GoalDraft=TEXT("Сравни GTR и выход светлых");Execute(TEXT("board/compose"));
+    bool Semantic=BoardView.Sections.Num()==2&&BoardView.WithData>=15&&BoardView.Sections[0].Bars;
+    Execute(TEXT("board/section/1"));Semantic &= BoardSection==1;
+    Execute(TEXT("board/save"));Execute(TEXT("board/coverage"));Execute(TEXT("board/restore"));
+    Semantic &= Board.Query==TEXT("Сравни GTR и выход светлых")&&BoardView.Sections.Num()==2;
+    auto Test=[this](const TCHAR* Text){return FBoardPlan::Compose(Domain,Text);};
+    auto Below=Test(TEXT("GTR ниже плана"));
+    Semantic &= !Below.Items.IsEmpty();
+    for(const auto& R:Below.Items)Semantic &= R.Difference<0;
+    auto Single=Test(TEXT("Покажи GTR АВТ-6"));
+    Semantic &= Single.Total==1&&Single.Items.Num()==1&&!Single.Sections[0].Bars;
+    Semantic &= !Test(TEXT("Сравни GTR и температуру")).Total&&!Test(TEXT("GTR за неделю")).Total;
+    auto Threshold=Test(TEXT("GTR ниже 90,5%"));
+    Semantic &= !Threshold.Items.IsEmpty();
+    for(const auto& R:Threshold.Items)Semantic &= R.Value<90.5;
+    Semantic &= !Test(TEXT("Загрузка выше 80%")).Total;
+    Semantic &= Test(TEXT("Критические отклонения")).Critical==6;
+    Semantic &= Test(TEXT("Где нет GTR")).Items.Num()==12;
+    Semantic &= Test(TEXT("Загрузка производства 1")).Total==6;
+    UE_LOG(LogTemp,Display,TEXT("GOAL_CHECK %s sections=%d below=%d single=%d"),Semantic?TEXT("PASS"):TEXT("FAIL"),BoardView.Sections.Num(),Below.Items.Num(),Single.Total);
+    OK &= Semantic;
     UE_LOG(LogTemp,Display,TEXT("DOMAIN_CHECK records=%d steps=%d selected=%s"),Domain.Records.Num(),Visited,*ObjectId);
     UE_LOG(LogTemp,Display,TEXT("CDS_CHECK %s layers=%d panel=%s"),OK?TEXT("PASS"):TEXT("FAIL"),Members.Num(),*Panel->GetClass()->GetName());
     FScreenshotRequest::RequestScreenshot(TEXT("CDS.png"),true,false);

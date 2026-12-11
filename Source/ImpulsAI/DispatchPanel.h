@@ -40,6 +40,7 @@ public:
     UPROPERTY(EditDefaultsOnly,Category="Components") TSubclassOf<UDispatchAction> ActionClass;
     virtual void NativeOnInitialized() override;
     void Refresh();
+    UFUNCTION() void EditGoal(const FText& Text);
 private:
     UPROPERTY() TObjectPtr<UVerticalBox> Body;
     UPROPERTY() TObjectPtr<class UHorizontalBox> MetricsBar;
@@ -69,8 +70,8 @@ public:
     FDispatchDomain Domain;
     FBoardSpec Board;
     FBoardPlan BoardView;
-    FString BoardNotice;
-    int32 BoardMenu=0;
+    FString BoardNotice,GoalDraft;
+    int32 BoardMenu=0,BoardSection=0;
     bool BoardOpen=false,BoardDrill=false;
     FString ObjectId;
     int32 Section=INDEX_NONE,Chain=INDEX_NONE,Stage=0;

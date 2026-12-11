@@ -22,7 +22,8 @@ bool FBoardSpec::Save()const{
     FString Data;
     auto W=TJsonWriterFactory<>::Create(&Data);
     W->WriteObjectStart();
-    W->WriteValue(TEXT("version"),1);
+    W->WriteValue(TEXT("version"),Query.IsEmpty()?1:2);
+    if(!Query.IsEmpty())W->WriteValue(TEXT("query"),Query);
     W->WriteValue(TEXT("goal"),GoalId(Goal));
     W->WriteValue(TEXT("role"),Role);
     W->WriteValue(TEXT("metric"),Metric);
@@ -46,7 +47,8 @@ bool FBoardSpec::Restore(){
     double Version;
     if(!FFileHelper::LoadFileToString(Data,*PresetPath())||Data.Len()>4096||
        !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Data),Root)||!Root||
-       !Root->TryGetNumberField(TEXT("version"),Version)||Version!=1||
+       !Root->TryGetNumberField(TEXT("version"),Version)||(Version!=1&&Version!=2)||
+       (Version==2&&(!Root->TryGetStringField(TEXT("query"),Next.Query)||Next.Query.IsEmpty()||Next.Query.Len()>300))||
        !Root->TryGetStringField(TEXT("goal"),G)||!Root->TryGetStringField(TEXT("role"),Next.Role)||
        !Root->TryGetStringField(TEXT("metric"),Next.Metric)||!Root->TryGetStringField(TEXT("unit"),Next.Unit)||
        !Root->TryGetBoolField(TEXT("critical"),Next.CriticalOnly))return false;
@@ -56,6 +58,7 @@ bool FBoardSpec::Restore(){
     *this=Next;return true;
 }
 FBoardPlan FBoardPlan::Build(const FDispatchDomain& D,const FBoardSpec& S){
+    if(!S.Query.IsEmpty())return Compose(D,S.Query);
     FBoardPlan B;
     const bool Compare=S.Goal==EBoardGoal::Compare;
     const bool Coverage=S.Goal==EBoardGoal::Coverage;
