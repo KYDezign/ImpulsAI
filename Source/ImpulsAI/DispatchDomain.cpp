@@ -44,6 +44,7 @@ bool FDispatchDomain::Load(){
         if(!V||!V->HasTypedField<EJson::Object>(TEXT("details")))return false;
         auto& R=Records.Add(FString(P.Key));
         R.Title=V->GetStringField(TEXT("title"));
+        R.Location=V->GetStringField(TEXT("location"));
         R.Type=V->GetStringField(TEXT("type"));
         R.Role=V->GetStringField(TEXT("function"));
         R.Summary=Roles.FindRef(R.Role);
@@ -67,8 +68,15 @@ bool FDispatchDomain::Load(){
             auto V=Item->AsObject();
             double Plan,Fact;
             if(!V||!V->TryGetNumberField(TEXT("plan"),Plan)||!V->TryGetNumberField(TEXT("fact"),Fact))return false;
+            FString MetricId,Unit;
+            double Severity;
+            if(!V->TryGetStringField(TEXT("id"),MetricId)||MetricId.IsEmpty()||
+               !V->TryGetStringField(TEXT("unit"),Unit)||Unit.IsEmpty()||
+               !V->TryGetNumberField(TEXT("st"),Severity)||Severity<0||Severity>4||Severity!=int32(Severity)||
+               !FMath::IsFinite(Plan)||!FMath::IsFinite(Fact)||
+               Rows.ContainsByPredicate([&](const auto& X){return X.Id==MetricId;}))return false;
             Rows.Add(FDispatchMetric{V->GetStringField(TEXT("title")),V->GetStringField(TEXT("unit")),DecimalText(Plan),
-                DecimalText(Fact),V->GetStringField(TEXT("delta")),V->GetIntegerField(TEXT("st"))});
+                DecimalText(Fact),V->GetStringField(TEXT("delta")),int32(Severity),MetricId,Plan,Fact});
         }
     }
     for(const auto& Item:Root->GetArrayField(TEXT("chains"))){

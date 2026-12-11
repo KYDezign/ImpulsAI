@@ -1,5 +1,5 @@
 """One-time adapter. Runtime reads only the versioned local domain snapshot."""
-import json, sys
+import json, math, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 target=root/'Content/ImpulsAI/Dispatch/domain.json'
@@ -94,7 +94,10 @@ def validate(d,inventory=None):
     for key,rows in d['metrics'].items():
         assert key in parents or key in d['entities'] or key in ('MLSP','UMBA','AT')
         assert len({r['id'] for r in rows})==len(rows)
-        for r in rows:assert r['unit'] and all(type(r[f]) in (int,float) for f in ('plan','fact'))
+        for r in rows:
+            assert all(isinstance(r.get(k),str) and r[k].strip() for k in ('id','title','unit','delta'))
+            assert type(r.get('st')) is int and 0 <= r['st'] <= 4
+            assert all(type(r.get(f)) in (int,float) and math.isfinite(r[f]) for f in ('plan','fact'))
     assert len({c['id'] for c in d['chains']})==len(d['chains'])==6
     for c in d['chains']:
         assert len(c['steps'])==11

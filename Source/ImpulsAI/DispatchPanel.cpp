@@ -1,4 +1,7 @@
 #include "DispatchPanel.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
+#include "Components/ProgressBar.h"
 #include "DispatchSurface.h"
 #include "MapMode.h"
 #include "PlantTraffic.h"
@@ -166,6 +169,83 @@ void UDispatchPanel::Refresh(){
         Cell->SetPadding(FMargin(10,1));
         Cell->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     };
+    if(Session->BoardOpen){
+        const auto& Spec=Session->Board;
+        const auto& Plan=Session->BoardView;
+        const bool Compare=Spec.Goal==EBoardGoal::Compare;
+        const bool Coverage=Spec.Goal==EBoardGoal::Coverage;
+        const FString Area=Spec.Role.IsEmpty()?FString(TEXT("Все установки")):Model.Roles.FindRef(Spec.Role);
+        Note(Body,TEXT("МНПЗ   /   Конструктор"),StreamHUD::Accent,14);
+        Note(Body,TEXT("ЦЕЛЬ"),StreamHUD::Muted,10);
+        AddAction(TEXT("board/problems"),(Spec.Goal==EBoardGoal::Exceptions?FString(TEXT("✓  ")):FString())+TEXT("Найти отклонения"));
+        AddAction(TEXT("board/compare"),(Compare?FString(TEXT("✓  ")):FString())+TEXT("Сравнить установки"));
+        AddAction(TEXT("board/coverage"),(Coverage?FString(TEXT("✓  ")):FString())+TEXT("Проверить данные"));
+        Note(Body,TEXT("ОБЛАСТЬ"),StreamHUD::Muted,10);
+        AddAction(TEXT("board/roles"),Area+TEXT("   ▾"));
+        if(Session->BoardMenu==1)for(int32 I=0;I<Plan.Roles.Num();++I)
+            AddAction(FString::Printf(TEXT("board/role/%d"),I),I?Model.Roles.FindRef(Plan.Roles[I]):FString(TEXT("Все установки")));
+        if(Compare){
+            Note(Body,TEXT("ПОКАЗАТЕЛЬ"),StreamHUD::Muted,10);
+            AddAction(TEXT("board/metrics"),(Spec.Metric.IsEmpty()?FString(TEXT("Авто · ")):FString())+
+                (Plan.MissingChoice?FString(TEXT("Выбрать")):Plan.Indicator)+TEXT("   ▾"));
+            if(Session->BoardMenu==2){
+                AddAction(TEXT("board/auto"),TEXT("Максимальный охват"));
+                for(int32 I=0;I<Plan.Choices.Num();++I){
+                    const auto& M=Plan.Choices[I];
+                    AddAction(FString::Printf(TEXT("board/metric/%d"),I),M.Title+TEXT(" · ")+M.Unit);
+                }
+            }
+        }else if(!Coverage)AddAction(TEXT("board/critical"),Spec.CriticalOnly?TEXT("Показать все отклонения"):TEXT("Только критические"));
+        Note(Body,TEXT("МОЙ ДАШБОРД"),StreamHUD::Muted,10);
+        AddAction(TEXT("board/save"),TEXT("Сохранить настройку"));
+        AddAction(TEXT("board/restore"),TEXT("Открыть сохранённую"));
+        AddAction(TEXT("board/reload"),TEXT("Обновить данные"));
+        AddAction(TEXT("Spatial"),Session->Spatial?TEXT("Панель на экране"):TEXT("Панель в пространстве"));
+        AddAction(TEXT("board/close"),TEXT("← Вернуться в ЦДС"));
+        if(!Session->BoardNotice.IsEmpty())Note(Body,Session->BoardNotice,StreamHUD::Missing,11);
+        const FString Count=FString::Printf(TEXT("%d из %d"),Plan.WithData,Plan.Total);
+        Tile(TEXT("МНПЗ   /   ДЕМО"),Plan.Title,Model.Period,StreamHUD::Accent);
+        Tile(TEXT("Есть показатели"),Count,Area,Ink);
+        Tile(TEXT("Без показателей"),FString::FromInt(Plan.Total-Plan.WithData),TEXT("установок"),StreamHUD::Missing);
+        if(Coverage){
+            Tile(TEXT("Нет привязки к функции"),FString::FromInt(Plan.Unassigned),TEXT("установок"),StreamHUD::Missing);
+        }else{
+            Tile(TEXT("С отклонениями"),FString::FromInt(Plan.Alerts),TEXT("установок"),StreamHUD::Missing);
+            Tile(TEXT("Критические"),FString::FromInt(Plan.Critical),TEXT("установок"),StreamHUD::Critical);
+        }
+        Note(Details,Compare&&!Plan.MissingChoice?Plan.Indicator:Plan.Title,StreamHUD::Accent,13);
+        Note(Details,TEXT("Демо · ")+Model.Period+TEXT("   /   Данные у ")+Count,StreamHUD::Muted,10);
+        if(Plan.Total){
+            auto* CoverageBar=WidgetTree->ConstructWidget<UProgressBar>();
+            CoverageBar->SetPercent(float(Plan.WithData)/Plan.Total);
+            CoverageBar->SetFillColorAndOpacity(StreamHUD::Accent);
+            auto* BarBox=WidgetTree->ConstructWidget<USizeBox>();
+            BarBox->SetHeightOverride(5.f);
+            BarBox->SetContent(CoverageBar);
+            Details->AddChildToVerticalBox(BarBox)->SetPadding(FMargin(0,4,0,7));
+        }
+        Note(Details,Plan.Explanation,Ink,11);
+        if(Compare&&Plan.WithData==1)Note(Details,TEXT("Есть только одна установка. Для сравнения нужна вторая."),StreamHUD::Missing,11);
+        if(Plan.Total==0)Note(Details,TEXT("В области нет установок."),StreamHUD::Missing,12);
+        else if(Plan.MissingChoice||(!Coverage&&!Plan.WithData))Note(Details,TEXT("Нет сопоставимых данных."),StreamHUD::Missing,12);
+        else if(Plan.Items.IsEmpty())Note(Details,Coverage?TEXT("Пропусков не найдено"):TEXT("Нет отклонений по фильтру"),Ink,12);
+        else{
+            Note(Details,FString::Printf(TEXT("Результатов  ·  %d"),Plan.Items.Num()),StreamHUD::Muted,10);
+            FString Previous;
+            for(int32 I=0;I<Plan.Items.Num();++I){
+                const auto& Row=Plan.Items[I];
+                if(Previous!=Row.Id){
+                    auto* A=CreateWidget<UDispatchAction>(GetOwningPlayer(),ActionClass);
+                    A->Configure(Session,TEXT("board/focus/")+Row.Id,Row.Title+TEXT("  →"));
+                    Details->AddChildToVerticalBox(A)->SetPadding(FMargin(0,6,0,0));
+                    Previous=Row.Id;
+                }
+                const FString Flag=Row.Severity==3?TEXT("Критично · "):TEXT("");
+                Note(Details,Flag+Row.Detail,Row.Severity==3?StreamHUD::Critical:Row.Severity==2?StreamHUD::Missing:Ink,11);
+            }
+        }
+        return;
+    }
     Tile(TEXT("ИМПУЛЬС   /   ЦДС"),Context,Model.Period.IsEmpty()?TEXT("Данные недоступны"):TEXT("Демо  ·  ")+Model.Period,StreamHUD::Accent);
     if(Rows)for(const auto& M:*Rows){
         const auto Color=M.Severity>=3?StreamHUD::Critical:M.Severity==2?StreamHUD::Missing:StreamHUD::Ink;
@@ -224,6 +304,8 @@ void UDispatchPanel::Refresh(){
     Summary->SetColorAndOpacity(FSlateColor(Loaded==UE_ARRAY_COUNT(Layers)?StreamHUD::Muted:StreamHUD::Missing));
     Body->AddChild(Summary);
     Body->AddChild(Strip);
+    if(!Session->Products)AddAction(Session->BoardDrill?TEXT("board/return"):TEXT("board/open"),
+        Session->BoardDrill?TEXT("← К дашборду"):TEXT("Дашборд по цели"));
     AddAction(TEXT("Earth"),TEXT("← Земля"));
     AddAction(TEXT("Spatial"),Session->Spatial?TEXT("Панель на экране"):TEXT("Панель в пространстве"));
     if(Session->Products){
@@ -251,7 +333,7 @@ void UDispatchPanel::Refresh(){
         Inactive->SetColorAndOpacity(FSlateColor(StreamHUD::Muted));
         Body->AddChild(Inactive);
     }else{
-        AddAction(TEXT("Back"),Session->Selection.IsEmpty()?TEXT("← Обзор ЦДС"):TEXT("← К списку"));
+        if(!Session->BoardDrill)AddAction(TEXT("Back"),Session->Selection.IsEmpty()?TEXT("← Обзор ЦДС"):TEXT("← К списку"));
         if(!Session->Selection.IsEmpty()){
             Body->AddChild(Label(Session->Selection,14));
 
@@ -273,6 +355,8 @@ void UDispatchSession::Start(APlayerController* Player,ACameraActor* Camera){
         UE_LOG(LogTemp,Warning,TEXT("Dispatch snapshot unavailable"));
     }
     PC=Player;
+    SnapshotStamp=IFileManager::Get().GetTimeStamp(*(FPaths::ProjectContentDir()/TEXT("ImpulsAI/Dispatch/domain.json")));
+    PC->GetWorldTimerManager().SetTimer(BoardTimer,this,&UDispatchSession::ObserveSnapshot,5.f,true);
     View=Camera;
     for(TActorIterator<AActor> It(PC->GetWorld());It;++It){
         for(const auto& Tag:It->Tags){
@@ -317,7 +401,7 @@ void UDispatchSession::Start(APlayerController* Player,ACameraActor* Camera){
 
 void UDispatchSession::Display(bool InWorld){
     Spatial=InWorld;
-    Panel->RemoveFromParent();
+    if(Panel->IsInViewport())Panel->RemoveFromParent();
     Plane->SetWidget(nullptr);
     Plane->SetVisibility(Spatial);
     Plane->SetCollisionEnabled(Spatial?ECollisionEnabled::QueryOnly:ECollisionEnabled::NoCollision);
@@ -388,6 +472,61 @@ void UDispatchSession::SelectGroup(const FString& Key){
 }
 
 void UDispatchSession::Execute(const FString& Id){
+    if(Id==TEXT("board/open")||Id==TEXT("board/return")||(Id==TEXT("Back")&&BoardDrill)){
+        BoardOpen=true;BoardDrill=false;BoardMenu=0;BoardNotice.Reset();
+        BoardView=FBoardPlan::Build(Domain,Board);
+        Panel->Refresh();return;
+    }
+    if(BoardOpen&&Id==TEXT("Spatial")){Display(!Spatial);return;}
+    if(BoardOpen){
+        if(Id==TEXT("Back")||Id==TEXT("board/close")){
+            BoardOpen=false;BoardMenu=0;Panel->Refresh();return;
+        }
+        BoardNotice.Reset();
+        if(Id==TEXT("board/roles")||Id==TEXT("board/metrics")){
+            const int32 Mode=Id==TEXT("board/roles")?1:2;
+            BoardMenu=BoardMenu==Mode?0:Mode;Panel->Refresh();return;
+        }
+        BoardMenu=0;
+        if(Id==TEXT("board/compare"))Board.Goal=EBoardGoal::Compare;
+        else if(Id==TEXT("board/problems"))Board.Goal=EBoardGoal::Exceptions;
+        else if(Id==TEXT("board/coverage"))Board.Goal=EBoardGoal::Coverage;
+        else if(Id==TEXT("board/critical"))Board.CriticalOnly=!Board.CriticalOnly;
+        else if(Id==TEXT("board/auto")){Board.Metric.Reset();Board.Unit.Reset();}
+        else if(Id.StartsWith(TEXT("board/role/"))){
+            const int32 I=FCString::Atoi(*Id.Mid(11));
+            if(!BoardView.Roles.IsValidIndex(I))return;
+            Board.Role=BoardView.Roles[I];
+        }else if(Id.StartsWith(TEXT("board/metric/"))){
+            const int32 I=FCString::Atoi(*Id.Mid(13));
+            if(!BoardView.Choices.IsValidIndex(I))return;
+            Board.Metric=BoardView.Choices[I].Id;Board.Unit=BoardView.Choices[I].Unit;
+        }else if(Id==TEXT("board/save")){
+            BoardNotice=Board.Save()?TEXT("Настройка сохранена"):TEXT("Не удалось сохранить настройку");
+        }else if(Id==TEXT("board/restore")){
+            FBoardSpec Saved;
+            if(!Saved.Restore())BoardNotice=TEXT("Нет доступной настройки");
+            else if(!Saved.Role.IsEmpty()&&!Domain.Roles.Contains(Saved.Role))BoardNotice=TEXT("Сохранённая область недоступна");
+            else{Board=Saved;BoardNotice=TEXT("Настройка загружена");}
+        }else if(Id==TEXT("board/reload")){
+            FDispatchDomain Next;
+            if(Next.Load()){Domain=MoveTemp(Next);BoardNotice=TEXT("Снимок перечитан");}
+            else BoardNotice=TEXT("Ошибка чтения. Сохранён прежний снимок");
+        }else if(Id.StartsWith(TEXT("board/focus/"))){
+            const FString Key=Id.Mid(12);
+            if(!BoardView.Items.ContainsByPredicate([&](const auto& Entry){return Entry.Id==Key;}))return;
+            Fleet=false;SelectGroup(TEXT("MNPZ"));
+            const int32 Index=Entries.IndexOfByPredicate([&](const auto& A){return FDispatchDomain::Key(A.Get())==Key;});
+            if(Index!=INDEX_NONE){
+                BoardOpen=false;BoardDrill=true;Page=Index/PageSize;
+                Execute(FString::Printf(TEXT("item/%d"),Index));return;
+            }
+            BoardNotice=TEXT("Объект не найден в сцене");
+        }
+        BoardView=FBoardPlan::Build(Domain,Board);
+        Panel->Refresh();return;
+    }
+    if(Id==TEXT("Products")||Id==TEXT("Fleet")||Id==TEXT("Units"))BoardDrill=false;
     if(Id.StartsWith(TEXT("section/"))){
         const int32 Index=FCString::Atoi(*Id.Mid(8));
         Section=Index==Section?INDEX_NONE:Index;
@@ -456,14 +595,23 @@ void UDispatchSession::Trigger(bool Down){
 void UDispatchSession::Click(){Trigger(true);}
 void UDispatchSession::Release(){Trigger(false);}
 void UDispatchSession::Back(){Execute(TEXT("Back"));}
+void UDispatchSession::ObserveSnapshot(){
+    if(!BoardOpen||!Panel)return;
+    const FDateTime Stamp=IFileManager::Get().GetTimeStamp(*(FPaths::ProjectContentDir()/TEXT("ImpulsAI/Dispatch/domain.json")));
+    if(Stamp!=SnapshotStamp){
+        SnapshotStamp=Stamp;
+        Execute(TEXT("board/reload"));
+    }
+}
 void UDispatchSession::Finish(){
+    if(PC)PC->GetWorldTimerManager().ClearTimer(BoardTimer);
     if(PC)PC->GetWorldTimerManager().ClearTimer(TrafficTimer);
     if(Traffic)Traffic->Report();
     Traffic.Reset();
     for(auto& Ref:Suppressed)if(Ref.IsValid())Ref->SetActorHiddenInGame(false);
     Suppressed.Reset();
     if(PC&&PC->InputComponent)PC->InputComponent->ClearBindingsForObject(this);
-    if(Panel)Panel->RemoveFromParent();
+    if(Panel&&Panel->IsInViewport())Panel->RemoveFromParent();
     if(Plane)Plane->DestroyComponent();
     if(Pointer)Pointer->DestroyComponent();
 }
@@ -507,6 +655,27 @@ void UDispatchSession::Check(){
         }
     }
     Execute(TEXT("CloseProducts"));Execute(TEXT("item/0"));
+    Execute(TEXT("board/open"));
+    OK &= BoardView.Total==27&&BoardView.WithData==16&&BoardView.Alerts==13&&BoardView.Critical==6&&BoardView.Items.Num()==23;
+    Execute(TEXT("Spatial"));OK &= Spatial&&BoardOpen;Execute(TEXT("Spatial"));
+    Execute(TEXT("board/critical"));
+    for(const auto& R:BoardView.Items)OK &= R.Severity==3;
+    Execute(TEXT("board/focus/AVT-6"));
+    OK &= BoardDrill&&ObjectId==TEXT("AVT-6");
+    Execute(TEXT("Back"));OK &= BoardOpen&&Board.CriticalOnly;
+    Execute(TEXT("board/compare"));OK &= BoardView.WithData==15;
+    FBoardSpec BadChoice=Board;BadChoice.Metric=TEXT("gtr");BadChoice.Unit=TEXT("t");
+    const auto Empty=FBoardPlan::Build(Domain,BadChoice);
+    OK &= Empty.MissingChoice&&Empty.Items.IsEmpty()&&Empty.WithData==0;
+    Execute(TEXT("board/role/1"));OK &= Board.Role==TEXT("MNPZ.P0")&&BoardView.Total==6;
+    Execute(TEXT("board/metric/0"));OK &= !Board.Metric.IsEmpty();
+    Execute(TEXT("board/save"));const FString SelectedMetric=Board.Metric;
+    Execute(TEXT("board/coverage"));Execute(TEXT("board/role/0"));
+    OK &= BoardView.Total==27&&BoardView.Unassigned==12;
+    Execute(TEXT("board/restore"));OK &= Board.Goal==EBoardGoal::Compare&&Board.Metric==SelectedMetric&&Board.Role==TEXT("MNPZ.P0");
+    Execute(TEXT("board/reload"));OK &= BoardNotice==TEXT("Снимок перечитан");
+    Board=FBoardSpec{};Execute(TEXT("board/open"));
+    UE_LOG(LogTemp,Display,TEXT("BOARD_CHECK %s objects=%d coverage=%d alerts=%d critical=%d results=%d"),OK?TEXT("PASS"):TEXT("FAIL"),BoardView.Total,BoardView.WithData,BoardView.Alerts,BoardView.Critical,BoardView.Items.Num());
     UE_LOG(LogTemp,Display,TEXT("DOMAIN_CHECK records=%d steps=%d selected=%s"),Domain.Records.Num(),Visited,*ObjectId);
     UE_LOG(LogTemp,Display,TEXT("CDS_CHECK %s layers=%d panel=%s"),OK?TEXT("PASS"):TEXT("FAIL"),Members.Num(),*Panel->GetClass()->GetName());
     FScreenshotRequest::RequestScreenshot(TEXT("CDS.png"),true,false);

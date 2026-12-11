@@ -26,3 +26,7 @@ Source/ImpulsAI/StreamHUD.h содержит локальную палитру �
 В Unreal Editor с установленным StreamXRBridge проверка Scripts/check_cds.py загружает L_CDS_Main через ue_level и получает геометрию через ue_tree с параметром geometry. Результат сохраняется в Saved/cds-loaded.json. Карта L_MNPZ_Production и все 27 сеток уже входят в проект. Запуск готового продукта не требует СТРИМа.
 
 [Кадр из игры](Docs/Previews/MNPZ.png) · [АВТ-6 в Blender](Docs/Previews/AVT6.png)
+
+## Конструктор ЦДС
+
+Откройте L_CDS_Main → Play → «Дашборд по цели». Выберите цель и область наблюдения. [Принципы подбора показателей](Docs/GoalBoard.md) · [Кадр игрового режима](Docs/Previews/GoalBoard.png)

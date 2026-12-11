@@ -4,9 +4,11 @@
 struct FDispatchMetric {
     FString Title, Unit, Plan, Fact, Delta;
     int32 Severity=0;
+    FString Id;
+    double PlanNumber=0,FactNumber=0;
 };
 struct FDispatchRecord {
-    FString Title, Role, Type, Summary;
+    FString Title, Role, Type, Summary, Location;
     TArray<TPair<FString,FString>> Sections;
 };
 struct FDispatchStep {

@@ -2,7 +2,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "StreamHUD.h"
-#include "DispatchDomain.h"
+#include "GoalBoard.h"
 #include "DispatchPanel.generated.h"
 
 class UDispatchSession;
@@ -67,6 +67,11 @@ public:
     TArray<TWeakObjectPtr<AActor>> Entries;
     FString Caption(AActor* Actor) const;
     FDispatchDomain Domain;
+    FBoardSpec Board;
+    FBoardPlan BoardView;
+    FString BoardNotice;
+    int32 BoardMenu=0;
+    bool BoardOpen=false,BoardDrill=false;
     FString ObjectId;
     int32 Section=INDEX_NONE,Chain=INDEX_NONE,Stage=0;
     bool Fleet=false,Products=false;
@@ -77,7 +82,9 @@ private:
     UPROPERTY() TObjectPtr<UWidgetComponent> Plane;
     UPROPERTY() TObjectPtr<UWidgetInteractionComponent> Pointer;
     TSharedPtr<class FPlantTraffic> Traffic;
-    FTimerHandle TrafficTimer;
+    FTimerHandle TrafficTimer,BoardTimer;
+    FDateTime SnapshotStamp;
+    void ObserveSnapshot();
     TSet<TWeakObjectPtr<AActor>> Suppressed;
     void Display(bool InWorld);
     void Frame(const FBox& Bounds);
