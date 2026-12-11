@@ -1,14 +1,17 @@
 {
-  "schema_version": 2,
+  "schema_version": 4,
   "classes": {
     "Asset": null,
     "Storage": "Asset",
     "Tank": "Storage",
-    "Installation": "Asset",
-    "Vehicle": "Asset",
-    "Land": "Asset",
+    "Installation": "Equipment",
+    "Vehicle": "Mobile",
+    "Land": "Site",
     "Process": null,
-    "Relation": null
+    "Relation": null,
+    "Site": "Asset",
+    "Equipment": "Asset",
+    "Mobile": "Asset"
   },
   "appearance": {
     "color_srgb": "A9B6CB",
@@ -43,28 +46,32 @@
       "w": 42,
       "h": 42,
       "height_m": 12,
-      "parent": "Storage"
+      "parent": "Storage",
+      "functionId": "stock"
     },
     "Installation": {
       "label": "Установка",
       "w": 28,
       "h": 18,
       "height_m": 8,
-      "parent": "Asset"
+      "parent": "Equipment",
+      "functionId": "production"
     },
     "Vehicle": {
       "label": "Транспорт",
       "w": 9,
       "h": 3,
       "height_m": 3,
-      "parent": "Asset"
+      "parent": "Mobile",
+      "functionId": "fleet"
     },
     "Land": {
       "label": "Земля",
       "w": 220,
       "h": 160,
       "height_m": 1,
-      "parent": "Asset"
+      "parent": "Site",
+      "functionId": "land"
     }
   },
   "objects": [
@@ -78,7 +85,10 @@
       "h": 42.0,
       "source": "Диаметр · tanks_final.json",
       "relation": "",
-      "process": ""
+      "process": "",
+      "functionId": "stock",
+      "parentId": "sample-Land",
+      "editorLabel": "Tank_A"
     },
     {
       "id": "sample-tank-b",
@@ -90,7 +100,10 @@
       "h": 43.7,
       "source": "Диаметр · tanks_final.json",
       "relation": "",
-      "process": ""
+      "process": "",
+      "functionId": "stock",
+      "parentId": "sample-Land",
+      "editorLabel": "Tank_B"
     },
     {
       "id": "sample-Land",
@@ -102,7 +115,10 @@
       "h": 160,
       "source": "Учебные размеры",
       "relation": "",
-      "process": ""
+      "process": "",
+      "functionId": "land",
+      "parentId": "",
+      "editorLabel": "Site"
     },
     {
       "id": "sample-Installation",
@@ -114,7 +130,10 @@
       "h": 18,
       "source": "Учебные размеры",
       "relation": "",
-      "process": ""
+      "process": "",
+      "functionId": "production",
+      "parentId": "sample-Land",
+      "editorLabel": "Installation"
     },
     {
       "id": "sample-Vehicle",
@@ -126,7 +145,10 @@
       "h": 3,
       "source": "Учебные размеры",
       "relation": "",
-      "process": ""
+      "process": "",
+      "functionId": "fleet",
+      "parentId": "sample-Land",
+      "editorLabel": "Vehicle"
     }
   ],
   "frame": {
@@ -158,6 +180,85 @@
       "label": "Обслуживает",
       "source": "Vehicle",
       "target": "Asset"
+    }
+  },
+  "classNames": {
+    "Asset": "Актив",
+    "Storage": "Хранение",
+    "Equipment": "Оборудование",
+    "Mobile": "Мобильные активы",
+    "Site": "Территория"
+  },
+  "functions": {
+    "company": {
+      "label": "Предприятие",
+      "parent": null
+    },
+    "workshop": {
+      "parent": "company",
+      "label": "Учебная площадка"
+    },
+    "land": {
+      "parent": "workshop",
+      "label": "Территория"
+    },
+    "production": {
+      "parent": "workshop",
+      "label": "Производство"
+    },
+    "stock": {
+      "parent": "workshop",
+      "label": "Хранение"
+    },
+    "fleet": {
+      "parent": "workshop",
+      "label": "Логистика"
+    }
+  },
+  "components": {
+    "Asset": {
+      "position": {
+        "datum": "WGS84"
+      },
+      "geometry": {
+        "shape": "box",
+        "unit": "m"
+      },
+      "identity": {
+        "key": "id"
+      }
+    },
+    "Storage": {
+      "inventory": {
+        "unit": "t"
+      }
+    },
+    "Tank": {
+      "geometry": {
+        "shape": "cylinder"
+      }
+    },
+    "Site": {
+      "assembly": {
+        "accepts": [
+          "Equipment",
+          "Storage",
+          "Mobile"
+        ]
+      }
+    },
+    "Equipment": {
+      "assembly": {
+        "accepts": [
+          "Storage",
+          "Equipment"
+        ]
+      }
+    },
+    "Mobile": {
+      "mobility": {
+        "unit": "km/h"
+      }
     }
   }
 }

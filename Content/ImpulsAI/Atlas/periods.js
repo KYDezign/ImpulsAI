@@ -50,23 +50,21 @@ function comparisonOf(base,other) {
 
 function reportData() {
  const oil=state.baseline||seed.oil;
- return {...state,oil,delta:comparisonOf(oil,state.comparison)};
+ const comparison=state.comparison;
+ const delta=comparisonOf(oil,comparison);
+ const daily=s=>Number.isFinite(s?.tonnes)?s.tonnes/s.days:null;
+ const metrics=[
+  {key:"regions",label:"Регионов",unit:"",digits:0,values:[oil.regions,comparison?.regions,delta.regions]},
+  {key:"tonnes",label:"Приход",unit:"т",digits:1,values:[oil.tonnes,comparison?.tonnes,delta.tonnes]},
+  {key:"daily",label:"В среднем",unit:"т/сут",digits:2,values:[daily(oil),daily(comparison),delta.daily]}
+ ];
+ return {...state,oil,delta,metrics};
 }
 
 function renderPeriods() {
  const {oil,comparison,delta}=reportData();
- const number = (n,digits=1)=>Number.isFinite(n)?n.toLocaleString("ru-RU",{maximumFractionDigits:digits}):"—";
- const daily=s=>Number.isFinite(s?.tonnes)?s.tonnes/s.days:null;
- const table=$("metrics");
- table.replaceChildren();
- function row(...cells) {
-  const line=table.insertRow();
-  for (const text of cells) line.insertCell().textContent=text;
- }
- row("Показатель","Базовый","Сравнение","Изменение");
- row("Регионов",number(oil.regions),number(comparison?.regions),number(delta.regions));
- row("Приход, т",number(oil.tonnes),number(comparison?.tonnes),number(delta.tonnes));
- row("В среднем, т/сут",number(daily(oil),2),number(daily(comparison),2),number(delta.daily,2));
+ const number=formatValue;
+ renderMetrics($("metrics"),["Показатель","Базовый","Сравнение","Изменение"],reportData().metrics);
  const caption=s=>s.period+" · "+s.source;
  $("oil").textContent=caption(oil);
  $("second").textContent=comparison?caption(comparison):"";

@@ -4,12 +4,25 @@
  try{
   await wait(()=>document.title.includes("Карта готова"));
   if(!nativeStore||locked)throw Error("native storage unavailable "+$("status").textContent);
+  if(!canvas.hidden || $("orbit").hidden)throw Error("3D view inactive");
+  await nativeStore.navigate(4,2,0.95);
+  await new Promise(r=>setTimeout(r,600));
+  document.title="IMPULS_FRAME";
+  await new Promise(r=>setTimeout(r,900));
+  const coord=await nativeStore.pick(0.5,0.5);
+  if(!coord.startsWith("@"))throw Error("Earth selection "+coord);
+  const [lat,lon]=coord.slice(1).split(",").map(Number);
+  if(Math.abs(lat-46)>0.2||Math.abs(lon-56)>0.2)throw Error("Earth orientation "+coord);
+  await nativeStore.focus("sample-tank-a");
+  await new Promise(r=>setTimeout(r,500));
+  const picked=await nativeStore.pick(0.5,0.5);
+  if(!state.objects.some(o=>o.id===picked))throw Error("3D ray selection "+picked);
   if(phase==="write"){
    const fixture=(period,amount)=>new File([JSON.stringify({count:1,period,regions:[{name:"QA",amount}]})],"QA.json");
    await importPeriod("baseline",fixture("2026-01-01..2026-01-02",12));
    await importPeriod("comparison",fixture("2026-02-01..2026-02-03",27));
    const before=state.changes.length;
-   $("add").click();$("title").value="Транспорт QA";$("kind").value="Vehicle";
+   $("add").click();$("title").value="Транспорт QA";$("kind").value="Vehicle";$("kind").dispatchEvent(new Event('change'));
    $("lat").value=geo.lat(29);$("lon").value=geo.lon(73);
    $("relation").value="sample-tank-b";$("relType").value="serves";$("process").value="Проверка UE";
    $("edit").requestSubmit();

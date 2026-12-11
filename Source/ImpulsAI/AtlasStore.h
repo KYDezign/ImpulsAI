@@ -9,6 +9,9 @@ class UAtlasStore : public UObject {
 public:
     UFUNCTION() FString ApplyScene(const FString& Payload);
     UFUNCTION() FString FocusObject(const FString& Id);
+    UFUNCTION() FString SetGlass(const FString& Payload);
+    UFUNCTION() FString Navigate(double Horizontal, double Vertical, double Zoom);
+    UFUNCTION() FString Pick(double X, double Y);
     UFUNCTION() FString ReadCatalog();
     UFUNCTION() FString SaveCatalog(const FString& Previous, const FString& Payload);
     UFUNCTION() FString SaveReport(const FString& Payload);

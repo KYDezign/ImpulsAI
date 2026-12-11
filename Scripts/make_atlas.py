@@ -38,5 +38,5 @@ else:
     summary = json.loads(source.read_text(encoding="utf-8"))
 catalog = json.loads((root / "Data/catalog.json").read_text(encoding="utf-8-sig"))
 catalog["oil"] = summary
-target = args.local_seed or root / "Content/Atlas/seed.js"
+target = args.local_seed or root / "Content/ImpulsAI/Atlas/seed.js"
 target.write_text("const seed = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")

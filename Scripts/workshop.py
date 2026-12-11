@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / "Data/catalog.json").read_text())
 level = ue.get_editor_subsystem(ue.LevelEditorSubsystem)
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
-map_path = "/Game/Workshop"
+map_path = "/Game/ImpulsAI/Maps/Workshop"
 if ue.EditorAssetLibrary.does_asset_exist(map_path):
     if not level.load_level(map_path):
         raise RuntimeError("Cannot reopen Workshop")
@@ -14,7 +14,7 @@ else:
     if not level.new_level(map_path):
         raise RuntimeError("Cannot create Workshop")
     mat = ue.AssetToolsHelpers.get_asset_tools().create_asset(
-        "M_Asset", "/Game", ue.Material, ue.MaterialFactoryNew())
+        "M_Asset", "/Game/ImpulsAI/Materials", ue.Material, ue.MaterialFactoryNew())
     expr = ue.MaterialEditingLibrary.create_material_expression(mat, ue.MaterialExpressionConstant3Vector)
     def linear(byte):
         s = byte / 255

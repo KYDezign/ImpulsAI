@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import {once} from "node:events";
 
 const profile=await mkdtemp(path.join(tmpdir(),"impulsai-check-"));
-const page=new URL("../Content/Atlas/index.html",import.meta.url).href;
+const page=new URL("../Content/ImpulsAI/Atlas/index.html",import.meta.url).href;
 async function run(operation) {
  const proc=spawn(process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",
  ["--headless=new","--remote-debugging-pipe","--no-first-run","--disable-extensions","--disable-gpu","--user-data-dir="+profile],
@@ -34,17 +34,23 @@ async function run(operation) {
 try{
  await run(async e=>{
  assert.equal(await e("state.objects.length"),5);
+ assert.equal(await e("componentsFor('Tank').geometry.unit"),"m");
+ assert.equal(await e("componentsFor('Tank').geometry.shape"),"cylinder");
+ assert.equal(await e("componentsFor('Vehicle').geometry.shape"),"box");
+ assert.equal(await e("upgrade({objects:[{type:'Tank',id:'sample-tank-a'},{id:'sample-Land',type:'Land'}]}).objects[0].parentId"),"sample-Land");
+ assert.equal(await e("(()=>{try{validateAssembly([{id:'a',type:'Installation',parentId:'b'},{id:'b',type:'Installation',parentId:'a'}]);return false}catch(e){return e.message.includes('Цикл')}})()"),true);
  assert.equal(await e("(()=>{const f=siteFrame(55,179.999);return Math.round(f.x(f.lon(350)))===350&&Math.round(f.y(f.lat(-125)))===-125})()"),true);
  assert.equal(await e("Math.round(geo.x(state.objects[1].lon)-geo.x(state.objects[0].lon))"),55);
  await e("document.getElementById('plus').click()");assert.equal(await e("zoom"),1.5);
  await e("document.getElementById('title').value='Резервуар QA';document.getElementById('edit').requestSubmit()");
  assert.equal(await e("state.changes.length"),1);
- await e("document.getElementById('add').click();document.getElementById('title').value='Транспорт QA';document.getElementById('kind').value='Vehicle';document.getElementById('relation').value='sample-tank-a';document.getElementById('relType').value='serves';document.getElementById('process').value='Проверка';document.getElementById('edit').requestSubmit()");
+ await e("document.getElementById('add').click();document.getElementById('title').value='Транспорт QA';document.getElementById('kind').value='Vehicle';document.getElementById('kind').dispatchEvent(new Event('change'));document.getElementById('parentId').value='sample-Land';document.getElementById('relation').value='sample-tank-a';document.getElementById('relType').value='serves';document.getElementById('process').value='Проверка';document.getElementById('edit').requestSubmit()");
  assert.equal(await e("state.objects.length"),6);
  });
  await run(async e=>{
  assert.equal(await e("state.objects[0].title"),"Резервуар QA");
  assert.equal(await e("state.objects.at(-1).relation"),"sample-tank-a");
+ assert.equal(await e("state.objects.at(-1).parentId"),"sample-Land");
  assert.equal(await e("state.objects.at(-1).relationType"),"serves");
  assert.equal(await e("state.processes[0].id===state.objects.at(-1).processId"),true);
  await e("document.querySelector('[data-view=report]').click()");assert.equal(await e("document.querySelectorAll('#history article').length"),2);
