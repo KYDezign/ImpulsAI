@@ -1,4 +1,8 @@
 #include "MapMode.h"
+#include "DispatchPanel.h"
+#include "Engine/LevelStreamingDynamic.h"
+#include "Engine/Level.h"
+#include "Kismet/GameplayStatics.h"
 #include "Camera/CameraActor.h"
 #include "UnrealClient.h"
 #include "Widgets/Layout/SConstraintCanvas.h"
@@ -16,6 +20,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Misc/Paths.h"
 void AMapMode::StartPlay() {
+    FWorldDelegates::LevelAddedToWorld.AddUObject(this,&AMapMode::OnLevelReady);
+    for(auto* Level:GetWorld()->GetLevels())OnLevelReady(Level,GetWorld());
     Super::StartPlay();
     auto* Viewport = GetGameInstance()->GetGameViewportClient();
     auto* Controller = GetWorld()->GetFirstPlayerController();
@@ -28,6 +34,12 @@ void AMapMode::StartPlay() {
     Camera=GetWorld()->SpawnActor<ACameraActor>();
     if (!Camera) return;
     Camera->GetCameraComponent()->bConstrainAspectRatio=false;
+    if (UGameplayStatics::GetCurrentLevelName(this)==TEXT("L_CDS_Main")) {
+        Controller->SetViewTarget(Camera);
+        Dispatch=NewObject<UDispatchSession>(this);
+        Dispatch->Start(Controller,Camera);
+        return;
+    }
     Navigate(0,0,1);
     Store=NewObject<UAtlasStore>(this);
     Panel=SNew(SWebBrowser)
@@ -50,10 +62,17 @@ void AMapMode::StartPlay() {
     Viewport->AddViewportWidgetContent(Glass.ToSharedRef(),4);
     Viewport->AddViewportWidgetContent(Panel.ToSharedRef(),5);
     Panel->LoadURL(Url);
+    if(FParse::Param(FCommandLine::Get(),TEXT("SiteCheck"))){
+        ShowObject(TEXT("@earth"));
+        StartStreaming();
+    }
     Controller->bShowMouseCursor = true;
     Controller->SetInputMode(FInputModeUIOnly().SetWidgetToFocus(Panel));
 }
 void AMapMode::EndPlay(const EEndPlayReason::Type Reason) {
+    GetWorldTimerManager().ClearTimer(StreamTimer);
+    FWorldDelegates::LevelAddedToWorld.RemoveAll(this);
+    if (Dispatch) Dispatch->Finish();
     if (Panel && GetGameInstance() && GetGameInstance()->GetGameViewportClient())
         GetGameInstance()->GetGameViewportClient()->RemoveViewportWidgetContent(Panel.ToSharedRef());
     if (Glass && GetGameInstance() && GetGameInstance()->GetGameViewportClient())
@@ -64,6 +83,10 @@ void AMapMode::EndPlay(const EEndPlayReason::Type Reason) {
 }
 
 bool AMapMode::ShowObject(const FString& Id) {
+    if (Id==TEXT("@cds")) {
+        if(Panel && !Dispatch && !GetWorldTimerManager().IsTimerActive(StreamTimer))StartStreaming();
+        return true;
+    }
     if (Id==TEXT("@earth")) {
         GlobeView=true;
         Pivot=FVector(1000000,0,0);
@@ -151,4 +174,95 @@ FString UAtlasStore::SetGlass(const FString& Payload) {
             [SNew(SBackgroundBlur).BlurStrength(3.5f).CornerRadius(FVector4(8,8,8,8))];
     }
     return {};
+}
+
+void AMapMode::StartStreaming(){
+    LoadStarted=LastPoll=FPlatformTime::Seconds();
+    WorstPoll=0;
+    if(Streams.IsEmpty()){
+        const TCHAR* Names[]={TEXT("L_MNPZ_Production"),TEXT("L_CDS_AT"),TEXT("L_CDS_Depots"),
+            TEXT("L_CDS_Groups"),TEXT("L_CDS_MLSP"),TEXT("L_CDS_Map"),TEXT("L_CDS_Net"),
+            TEXT("L_CDS_Regions"),TEXT("L_CDS_UMBA")};
+        for(const auto* Name:Names){
+            bool Success=false;
+            auto* Stream=ULevelStreamingDynamic::LoadLevelInstance(this,
+                FString(TEXT("/Game/ImpulsAI/CDS/Maps/"))+Name,FVector::ZeroVector,FRotator::ZeroRotator,Success);
+            if(!Success||!Stream){
+                for(auto Prev:Streams)Prev->SetIsRequestingUnloadAndRemoval(true);
+                Streams.Reset();
+                UE_LOG(LogTemp,Error,TEXT("CDS missing %s"),Name);
+                return;
+            }
+            Streams.Add(Stream);
+        }
+    }else for(auto Stream:Streams)Stream->SetShouldBeVisible(true);
+    GetWorldTimerManager().SetTimer(StreamTimer,this,&AMapMode::PollStreaming,.025f,true);
+}
+
+void AMapMode::PollStreaming(){
+    const double Now=FPlatformTime::Seconds();
+    WorstPoll=FMath::Max(WorstPoll,Now-LastPoll);
+    LastPoll=Now;
+    if(Now-LoadStarted>120){
+        GetWorldTimerManager().ClearTimer(StreamTimer);
+        for(auto Stream:Streams)Stream->SetIsRequestingUnloadAndRemoval(true);
+        Streams.Reset();
+        UE_LOG(LogTemp,Error,TEXT("CDS stream timeout"));
+        return;
+    }
+    for(auto Stream:Streams)if(!Stream->IsLevelVisible())return;
+    GetWorldTimerManager().ClearTimer(StreamTimer);
+    if(!SiteCamera) SiteCamera=GetWorld()->SpawnActor<ACameraActor>();
+    SiteCamera->GetCameraComponent()->bConstrainAspectRatio=false;
+    auto* PC=GetWorld()->GetFirstPlayerController();
+    Panel->SetVisibility(EVisibility::Collapsed);
+    Glass->SetVisibility(EVisibility::Collapsed);
+    Dispatch=NewObject<UDispatchSession>(this);
+    Dispatch->Start(PC,SiteCamera);
+    Dispatch->Execute(TEXT("MNPZ"));
+    PC->SetViewTarget(Camera);
+    PC->SetViewTargetWithBlend(SiteCamera,1.35f,VTBlend_Cubic,2.f,true);
+    UE_LOG(LogTemp,Display,TEXT("CDS_STREAM visible=%d load=%.3fs maxPollGap=%.3fs"),Streams.Num(),Now-LoadStarted,WorstPoll);
+    if(FParse::Param(FCommandLine::Get(),TEXT("SiteCheck"))){
+        FTimerHandle Timer;
+        GetWorldTimerManager().SetTimer(Timer,FTimerDelegate::CreateWeakLambda(this,[this](){
+            Dispatch->Execute(TEXT("item/0"));
+            FScreenshotRequest::RequestScreenshot(TEXT("MNPZ.png"),true,false);
+            FTimerHandle End;
+            GetWorldTimerManager().SetTimer(End,FTimerDelegate::CreateWeakLambda(this,[this](){
+                ReturnToAtlas();
+                FTimerHandle Done;
+                GetWorldTimerManager().SetTimer(Done,FTimerDelegate::CreateWeakLambda(this,[this](){
+                    UE_LOG(LogTemp,Display,TEXT("EARTH_RETURN %s"),GetWorld()->GetFirstPlayerController()->GetViewTarget()==Camera?TEXT("PASS"):TEXT("FAIL"));
+                    FPlatformMisc::RequestExit(false);
+                }),2.f,false);
+            }),1.5f,false);
+        }),2.5f,false);
+    }
+}
+
+void AMapMode::ReturnToAtlas(){
+    if(!Panel){
+        UGameplayStatics::OpenLevel(this,TEXT("/Game/ImpulsAI/Maps/L_Earth"));
+        return;
+    }
+    if(!Dispatch)return;
+    Dispatch->Finish();
+    Dispatch=nullptr;
+    auto* PC=GetWorld()->GetFirstPlayerController();
+    PC->SetViewTargetWithBlend(Camera,1.25f,VTBlend_Cubic,2.f,true);
+    FTimerHandle Restore;
+    GetWorldTimerManager().SetTimer(Restore,FTimerDelegate::CreateWeakLambda(this,[this](){
+        for(auto Stream:Streams)Stream->SetShouldBeVisible(false);
+        Panel->SetVisibility(EVisibility::Visible);
+        Glass->SetVisibility(EVisibility::HitTestInvisible);
+        GetWorld()->GetFirstPlayerController()->SetInputMode(FInputModeUIOnly().SetWidgetToFocus(Panel));
+    }),1.3f,false);
+}
+
+
+void AMapMode::OnLevelReady(ULevel* Level,UWorld* World){
+    if(World!=GetWorld()||!Level)return;
+    for(auto Item:Level->Actors)
+        if(IsValid(Item)&&Item->ActorHasTag(TEXT("Impulse.Vehicle")))Item->SetActorTickEnabled(false);
 }

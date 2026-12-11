@@ -68,7 +68,7 @@ FString UAtlasStore::ApplyScene(const FString& Payload) {
         const bool Remote=FMath::Abs(X)>5000 || FMath::Abs(Y)>5000;
         if (Remote) { X=0; Y=0; }
         auto* Mesh=LoadObject<UStaticMesh>(nullptr,Type==TEXT("Tank")?
-            TEXT("/Engine/BasicShapes/Cylinder.Cylinder"):TEXT("/Engine/BasicShapes/Cube.Cube"));
+            TEXT("/Game/ImpulsAI/Models/Storage/SM_Tank.SM_Tank"):TEXT("/Engine/BasicShapes/Cube.Cube"));
         if (!Mesh || !Material) return TEXT("Недоступен ресурс примитива");
         AStaticMeshActor* Actor=Existing.FindRef(FName(*Id));
         if (!Actor) Actor=World->SpawnActor<AStaticMeshActor>();

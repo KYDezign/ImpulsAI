@@ -1,5 +1,7 @@
 "use strict";
 async function enableScene(){
+ $("cds").hidden=false;
+ $("cds").onclick=()=>nativeStore.focus("@cds");
  $("earth").hidden=false;
  $("earth").onclick=()=>nativeStore.focus("@earth");
  await nativeStore.focus("@earth");

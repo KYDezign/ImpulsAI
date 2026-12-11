@@ -7,6 +7,7 @@ class AMapMode : public AGameModeBase {
 public:
     virtual void StartPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+    void ReturnToAtlas();
     bool ShowObject(const FString& Id);
 private:
     UPROPERTY() TObjectPtr<class ACameraActor> Camera;
@@ -20,6 +21,16 @@ public:
     void Navigate(double Horizontal, double Vertical, double Zoom);
     FString Pick(double X, double Y);
 private:
+    void OnLevelReady(class ULevel* Level,UWorld* World);
+    void StartStreaming();
+    void PollStreaming();
+    FTimerHandle StreamTimer;
+    double LoadStarted=0;
+    double LastPoll=0;
+    double WorstPoll=0;
+    UPROPERTY() TArray<TObjectPtr<class ULevelStreamingDynamic>> Streams;
+    UPROPERTY() TObjectPtr<class ACameraActor> SiteCamera;
+    UPROPERTY() TObjectPtr<class UDispatchSession> Dispatch;
     UPROPERTY() TObjectPtr<class UAtlasStore> Store;
     TSharedPtr<class SWebBrowser> Panel;
 };

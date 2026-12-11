@@ -1,0 +1,326 @@
+{
+  "Unit_AVT6": {
+    "source": "SM_Unit_10",
+    "mesh": "SM_AVT6_Refined",
+    "towers": 5,
+    "parts": 101,
+    "inheritedNonManifold": 275,
+    "size": [
+      1.0,
+      0.9932891726493835,
+      0.832457423210144
+    ]
+  },
+  "Unit_EVRO_100": {
+    "source": "SM_Unit_10",
+    "mesh": "SM_EVRO_100_Refined",
+    "towers": 5,
+    "parts": 101,
+    "inheritedNonManifold": 275,
+    "size": [
+      1.0,
+      0.9932891726493835,
+      0.832457423210144
+    ]
+  },
+  "Unit_EVRO_300": {
+    "source": "SM_Unit_12",
+    "mesh": "SM_EVRO_300_Refined",
+    "towers": 2,
+    "parts": 69,
+    "inheritedNonManifold": 228,
+    "size": [
+      1.0,
+      1.0,
+      1.495524525642395
+    ]
+  },
+  "Unit_EVRO_400": {
+    "source": "SM_Unit_05",
+    "mesh": "SM_EVRO_400_Refined",
+    "towers": 6,
+    "parts": 106,
+    "inheritedNonManifold": 11,
+    "size": [
+      1.0,
+      1.0,
+      1.0777682065963745
+    ]
+  },
+  "Unit_GFU2": {
+    "source": "SM_Unit_05",
+    "mesh": "SM_GFU2_Refined",
+    "towers": 6,
+    "parts": 106,
+    "inheritedNonManifold": 11,
+    "size": [
+      1.0,
+      1.0,
+      1.0777682065963745
+    ]
+  },
+  "Unit_GOK": {
+    "source": "SM_Unit_19",
+    "mesh": "SM_GOK_Refined",
+    "towers": 2,
+    "parts": 110,
+    "inheritedNonManifold": 100,
+    "size": [
+      1.0,
+      1.0,
+      0.9333425164222717
+    ]
+  },
+  "Unit_LCH35": {
+    "source": "SM_Unit_11",
+    "mesh": "SM_LCH35_Refined",
+    "towers": 1,
+    "parts": 138,
+    "inheritedNonManifold": 147,
+    "size": [
+      1.0075092315673828,
+      0.9830126166343689,
+      1.0424754619598389
+    ]
+  },
+  "Unit_LCH24": {
+    "source": "SM_Unit_12",
+    "mesh": "SM_LCH24_Refined",
+    "towers": 2,
+    "parts": 69,
+    "inheritedNonManifold": 228,
+    "size": [
+      1.0,
+      1.0,
+      1.495524525642395
+    ]
+  },
+  "Unit_KCA": {
+    "source": "SM_Unit_16",
+    "mesh": "SM_KCA_Refined",
+    "towers": 0,
+    "parts": 71,
+    "inheritedNonManifold": 344,
+    "size": [
+      0.9946625232696533,
+      1.0002464056015015,
+      0.8029298782348633
+    ]
+  },
+  "Unit_G43_200": {
+    "source": "SM_Unit_06",
+    "mesh": "SM_G43_200_Refined",
+    "towers": 9,
+    "parts": 95,
+    "inheritedNonManifold": 419,
+    "size": [
+      1.0,
+      1.0,
+      0.8835013508796692
+    ]
+  },
+  "Unit_G43_100": {
+    "source": "SM_Unit_15",
+    "mesh": "SM_G43_100_Refined",
+    "towers": 4,
+    "parts": 188,
+    "inheritedNonManifold": 114,
+    "size": [
+      1.0,
+      0.9999998807907104,
+      0.9138422012329102
+    ]
+  },
+  "Unit_UUG": {
+    "source": "SM_Unit_23",
+    "mesh": "SM_UUG_Refined",
+    "towers": 0,
+    "parts": 108,
+    "inheritedNonManifold": 402,
+    "size": [
+      1.0,
+      1.0,
+      0.7394914031028748
+    ]
+  },
+  "Unit_GOBKK": {
+    "source": "SM_Unit_12",
+    "mesh": "SM_GOBKK_Refined",
+    "towers": 2,
+    "parts": 69,
+    "inheritedNonManifold": 228,
+    "size": [
+      1.0,
+      1.0,
+      1.495524525642395
+    ]
+  },
+  "Unit_TAME": {
+    "source": "SM_Unit_13",
+    "mesh": "SM_TAME_Refined",
+    "towers": 0,
+    "parts": 146,
+    "inheritedNonManifold": 309,
+    "size": [
+      1.0,
+      1.0,
+      0.7693182826042175
+    ]
+  },
+  "Unit_UPS": {
+    "source": "SM_Unit_07",
+    "mesh": "SM_UPS_Refined",
+    "towers": 3,
+    "parts": 77,
+    "inheritedNonManifold": 28,
+    "size": [
+      0.9966256022453308,
+      0.998479962348938,
+      1.0712686777114868
+    ]
+  },
+  "Unit_MTBE": {
+    "source": "SM_Unit_13",
+    "mesh": "SM_MTBE_Refined",
+    "towers": 0,
+    "parts": 146,
+    "inheritedNonManifold": 309,
+    "size": [
+      1.0,
+      1.0,
+      0.7693182826042175
+    ]
+  },
+  "Unit_UZK": {
+    "source": "SM_Unit_25",
+    "mesh": "SM_UZK_Refined",
+    "towers": 4,
+    "parts": 307,
+    "inheritedNonManifold": 576,
+    "size": [
+      1.0058146715164185,
+      0.9999998807907104,
+      1.3718671798706055
+    ]
+  },
+  "Unit_COKE": {
+    "source": "SM_Unit_24",
+    "mesh": "SM_COKE_Refined",
+    "towers": 0,
+    "parts": 121,
+    "inheritedNonManifold": 395,
+    "size": [
+      0.9950249195098877,
+      0.9984197616577148,
+      0.35377830266952515
+    ]
+  },
+  "Unit_XVP": {
+    "source": "SM_Unit_30",
+    "mesh": "SM_XVP_Refined",
+    "towers": 0,
+    "parts": 61,
+    "inheritedNonManifold": 36,
+    "size": [
+      1.0,
+      1.0,
+      0.24729695916175842
+    ]
+  },
+  "Unit_BOV8A": {
+    "source": "SM_Unit_17",
+    "mesh": "SM_BOV8A_Refined",
+    "towers": 0,
+    "parts": 56,
+    "inheritedNonManifold": 72,
+    "size": [
+      1.0,
+      1.0,
+      0.3404739797115326
+    ]
+  },
+  "Unit_UPV": {
+    "source": "SM_Unit_09",
+    "mesh": "SM_UPV_Refined",
+    "towers": 1,
+    "parts": 157,
+    "inheritedNonManifold": 260,
+    "size": [
+      0.9795003533363342,
+      1.001481533050537,
+      0.8094068169593811
+    ]
+  },
+  "Unit_ASB_KT": {
+    "source": "SM_Unit_14",
+    "mesh": "SM_ASB_KT_Refined",
+    "towers": 0,
+    "parts": 117,
+    "inheritedNonManifold": 231,
+    "size": [
+      1.0,
+      1.0,
+      0.33185359835624695
+    ]
+  },
+  "Unit_UPB": {
+    "source": "SM_Unit_04",
+    "mesh": "SM_UPB_Refined",
+    "towers": 7,
+    "parts": 97,
+    "inheritedNonManifold": 19,
+    "size": [
+      1.0,
+      1.0,
+      1.2918580770492554
+    ]
+  },
+  "Unit_VISB": {
+    "source": "SM_Unit_08",
+    "mesh": "SM_VISB_Refined",
+    "towers": 4,
+    "parts": 129,
+    "inheritedNonManifold": 202,
+    "size": [
+      1.0086653232574463,
+      0.9919871091842651,
+      1.349041223526001
+    ]
+  },
+  "Unit_ISOM": {
+    "source": "SM_Unit_12",
+    "mesh": "SM_ISOM_Refined",
+    "towers": 2,
+    "parts": 69,
+    "inheritedNonManifold": 228,
+    "size": [
+      1.0,
+      1.0,
+      1.495524525642395
+    ]
+  },
+  "Unit_KGPN_HC": {
+    "source": "SM_Unit_18",
+    "mesh": "SM_KGPN_HC_Refined",
+    "towers": 9,
+    "parts": 211,
+    "inheritedNonManifold": 251,
+    "size": [
+      1.0,
+      1.0,
+      1.2787728309631348
+    ]
+  },
+  "Unit_FLAREGAS": {
+    "source": "SM_Unit_28",
+    "mesh": "SM_FLAREGAS_Refined",
+    "towers": 0,
+    "parts": 34,
+    "inheritedNonManifold": 0,
+    "size": [
+      1.0,
+      1.0013504028320312,
+      0.27800530195236206
+    ]
+  }
+}
